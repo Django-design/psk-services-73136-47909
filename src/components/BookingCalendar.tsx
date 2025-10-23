@@ -21,22 +21,27 @@ const availableTimeSlots = [
   '5:00 PM', '6:00 PM', '7:00 PM'
 ];
 
-const eventTypes = [
-  'Concert', 'Corporate Event', 'Wedding', 'Birthday Party',
-  'Festival', 'Conference', 'Club Night', 'Private Party',
+const inquiryTypes = [
+  'Business Inquiry',
+  'Apply for Vacancy',
+  'Franchise Opportunity',
+  'Worker Registration',
+  'Partnership Proposal',
+  'Recruitment Services',
+  'Legal Consultation',
   'Other'
 ];
 
 const BookingCalendar = () => {
   const [date, setDate] = useState<Date | undefined>(undefined);
   const [timeSlot, setTimeSlot] = useState<string>('');
-  const [eventType, setEventType] = useState<string>('');
+  const [inquiryType, setInquiryType] = useState<string>('');
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     phone: '',
-    location: '',
-    details: ''
+    company: '',
+    message: ''
   });
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -47,10 +52,10 @@ const BookingCalendar = () => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     
-    if (!date || !timeSlot || !eventType) {
+    if (!date || !timeSlot || !inquiryType) {
       toast({
         title: "Missing information",
-        description: "Please select a date, time slot, and event type",
+        description: "Please select a date, time slot, and inquiry type",
         variant: "destructive"
       });
       return;
@@ -60,25 +65,25 @@ const BookingCalendar = () => {
     console.log({
       date: date ? format(date, 'yyyy-MM-dd') : '',
       timeSlot,
-      eventType,
+      inquiryType,
       ...formData
     });
 
     toast({
-      title: "Booking request submitted!",
-      description: `We'll contact you soon to confirm your ${eventType} on ${format(date, 'MMMM dd, yyyy')} at ${timeSlot}.`,
+      title: "Consultation request submitted!",
+      description: `We'll contact you soon regarding your ${inquiryType} on ${format(date, 'MMMM dd, yyyy')} at ${timeSlot}.`,
     });
 
     // Reset form
     setDate(undefined);
     setTimeSlot('');
-    setEventType('');
+    setInquiryType('');
     setFormData({
       name: '',
       email: '',
       phone: '',
-      location: '',
-      details: ''
+      company: '',
+      message: ''
     });
   };
 
@@ -115,13 +120,13 @@ const BookingCalendar = () => {
         </div>
         
         <div className="mt-4">
-          <label className="block text-gray-300 mb-2">Event Type</label>
-          <Select value={eventType} onValueChange={setEventType}>
+          <label className="block text-gray-300 mb-2">Inquiry Type</label>
+          <Select value={inquiryType} onValueChange={setInquiryType}>
             <SelectTrigger className="bg-psyco-black-DEFAULT border-psyco-green-muted/50">
-              <SelectValue placeholder="Select event type" />
+              <SelectValue placeholder="Select inquiry type" />
             </SelectTrigger>
             <SelectContent className="bg-psyco-black-light border-psyco-green-muted/50">
-              {eventTypes.map(type => (
+              {inquiryTypes.map(type => (
                 <SelectItem key={type} value={type}>{type}</SelectItem>
               ))}
             </SelectContent>
@@ -174,11 +179,11 @@ const BookingCalendar = () => {
           </div>
           
           <div>
-            <label htmlFor="location" className="block text-gray-300 mb-1">Event Location</label>
+            <label htmlFor="company" className="block text-gray-300 mb-1">Company/Organization</label>
             <Input
-              id="location"
-              name="location"
-              value={formData.location}
+              id="company"
+              name="company"
+              value={formData.company}
               onChange={handleInputChange}
               required
               className="bg-psyco-black-light border-psyco-green-muted/50"
@@ -186,15 +191,15 @@ const BookingCalendar = () => {
           </div>
           
           <div>
-            <label htmlFor="details" className="block text-gray-300 mb-1">Event Details</label>
+            <label htmlFor="message" className="block text-gray-300 mb-1">Message</label>
             <Textarea
-              id="details"
-              name="details"
+              id="message"
+              name="message"
               rows={3}
-              value={formData.details}
+              value={formData.message}
               onChange={handleInputChange}
               className="bg-psyco-black-light border-psyco-green-muted/50"
-              placeholder="Please provide any specific requirements or details about your event"
+              placeholder="Please provide details about your inquiry or requirements"
             />
           </div>
           
