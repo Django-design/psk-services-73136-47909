@@ -13,23 +13,23 @@ const Booking = () => {
   const bookingSteps = [
     {
       icon: <Calendar className="h-8 w-8" />,
-      title: "Select a Date & Time",
-      description: "Choose your preferred date and time from our availability calendar."
+      title: "Initial Consultation",
+      description: "Schedule a meeting to discuss your workforce requirements and project details."
     },
     {
       icon: <MessageSquare className="h-8 w-8" />,
-      title: "Tell Us About Your Event",
-      description: "Provide details about your event type, venue, and specific requirements."
+      title: "Requirements Analysis",
+      description: "Our team analyzes your needs and provides customized recruitment solutions."
     },
     {
       icon: <Headphones className="h-8 w-8" />,
-      title: "Consultation Call",
-      description: "Our team will contact you to discuss your needs in detail."
+      title: "Candidate Selection",
+      description: "We source, screen, and present qualified candidates matching your criteria."
     },
     {
       icon: <CheckCircle className="h-8 w-8" />,
-      title: "Confirmation",
-      description: "Receive your booking confirmation and prepare for an amazing event."
+      title: "Deployment",
+      description: "Complete documentation and deployment assistance for your workforce."
     }
   ];
 
@@ -39,9 +39,9 @@ const Booking = () => {
       <section className="bg-psyco-black-light py-16 px-6 md:px-12">
         <div className="max-w-7xl mx-auto">
           <div className="max-w-3xl">
-            <h1 className="text-4xl md:text-5xl font-bold text-white mb-6 animate-fade-in">Book Our Services</h1>
+            <h1 className="text-4xl md:text-5xl font-bold text-white mb-6 animate-fade-in">Contact Us</h1>
             <p className="text-xl text-gray-300 mb-8 animate-fade-in animation-delay-100">
-              Ready to elevate your event with professional sound and lighting? Use our simple booking process to secure your date.
+              Ready to build your workforce with skilled Nepali workers? Use our simple consultation process to get started with your recruitment journey.
             </p>
           </div>
         </div>
@@ -51,9 +51,9 @@ const Booking = () => {
       <section className="py-16 px-6 md:px-12">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-3xl font-bold text-white mb-2">How Booking Works</h2>
+            <h2 className="text-3xl font-bold text-white mb-2">How It Works</h2>
             <p className="text-gray-400 max-w-2xl mx-auto">
-              Our simple four-step process makes booking our services easy
+              Our simple four-step recruitment process makes hiring international workforce easy
             </p>
           </div>
           
@@ -85,9 +85,9 @@ const Booking = () => {
       <section className="py-16 px-6 md:px-12 bg-psyco-black-light">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-3xl font-bold text-white mb-2">Select a Date & Time</h2>
+            <h2 className="text-3xl font-bold text-white mb-2">Schedule a Consultation</h2>
             <p className="text-gray-400 max-w-2xl mx-auto">
-              Choose from our available slots and tell us about your event
+              Choose from our available slots and tell us about your recruitment needs
             </p>
           </div>
           
@@ -101,35 +101,35 @@ const Booking = () => {
           <div className="text-center mb-16">
             <h2 className="text-3xl font-bold text-white mb-2">Frequently Asked Questions</h2>
             <p className="text-gray-400 max-w-2xl mx-auto">
-              Common questions about our booking process and services
+              Common questions about our recruitment process and services
             </p>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {[
               {
-                question: "How far in advance should I book?",
-                answer: "We recommend booking at least 4-6 weeks in advance for standard events, and 2-3 months for large events or peak season dates (May-September and December)."
+                question: "How long does the recruitment process take?",
+                answer: "The typical recruitment timeline is 4-8 weeks from initial consultation to deployment, depending on visa processing and specific requirements."
               },
               {
-                question: "Is a deposit required to secure a booking?",
-                answer: "Yes, a 30% deposit is required to secure your booking. The remaining balance is due one week before your event date."
+                question: "What kind of workers can you provide?",
+                answer: "We provide skilled, semi-skilled, and unskilled workers across various industries including construction, healthcare, hospitality, IT, manufacturing, and agriculture."
               },
               {
-                question: "What happens after I submit my booking request?",
-                answer: "Our team will review your request and contact you within 24-48 hours to discuss details and provide a customized quote."
+                question: "Do you handle visa and legal documentation?",
+                answer: "Yes, we provide complete legal support with our in-house EU lawyers and former immigration officers who handle all visa processing and documentation."
               },
               {
-                question: "Do you provide all necessary equipment?",
-                answer: "Yes, we provide all sound and lighting equipment needed for your event, including setup, operation, and teardown."
+                question: "What countries do you recruit for?",
+                answer: "We recruit Nepali workers for global deployment including Romania, Croatia, Cyprus, Canada, USA, and many other countries worldwide."
               },
               {
-                question: "Can I modify my booking after confirmation?",
-                answer: "Yes, modifications can be made up to 2 weeks before your event, subject to equipment and staff availability."
+                question: "Is background verification included?",
+                answer: "Yes, all our candidates undergo thorough background verification and screening to ensure quality and reliability."
               },
               {
-                question: "What is your cancellation policy?",
-                answer: "Cancellations made 30+ days before the event receive a full deposit refund. Cancellations within 14-30 days receive a 50% deposit refund. Cancellations under 14 days are non-refundable."
+                question: "Do you provide post-deployment support?",
+                answer: "Absolutely! We offer 24/7 support even after deployment to ensure smooth operations and address any concerns that may arise."
               }
             ].map((faq, index) => (
               <div 
@@ -153,23 +153,23 @@ const Booking = () => {
               <div>
                 <h2 className="text-3xl font-bold text-white mb-4">Need to Speak With Us Directly?</h2>
                 <p className="text-gray-300 mb-6">
-                  If you have specific questions or prefer to discuss your requirements over the phone, our team is here to help.
+                  If you have specific recruitment requirements or prefer to discuss your workforce needs over the phone, our expert team is here to help.
                 </p>
                 
                 <div className="space-y-4">
                   <div className="flex items-center space-x-3">
                     <Phone className="h-5 w-5 text-psyco-green-DEFAULT" />
-                    <span className="text-white">+44 123 456 7890</span>
+                    <span className="text-white">+977 1-4567890</span>
                   </div>
                   
                   <div className="flex items-center space-x-3">
                     <Mail className="h-5 w-5 text-psyco-green-DEFAULT" />
-                    <span className="text-white">booking@psycotikcrew.com</span>
+                    <span className="text-white">info@besthrsolutions.com</span>
                   </div>
                   
                   <div className="flex items-center space-x-3">
                     <Clock className="h-5 w-5 text-psyco-green-DEFAULT" />
-                    <span className="text-white">Mon-Fri: 9am-6pm | Sat: 10am-4pm</span>
+                    <span className="text-white">Mon-Fri: 9am-6pm NPT | Sat: 10am-2pm NPT</span>
                   </div>
                 </div>
               </div>
@@ -180,8 +180,8 @@ const Booking = () => {
                     <CheckCircle className="h-6 w-6 text-psyco-green-DEFAULT" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-medium text-white mb-1">Emergency Support</h3>
-                    <p className="text-gray-300">24/7 support line for existing bookings</p>
+                    <h3 className="text-lg font-medium text-white mb-1">24/7 Client Support</h3>
+                    <p className="text-gray-300">Round-the-clock assistance for all recruitment clients</p>
                   </div>
                 </div>
                 
@@ -190,8 +190,8 @@ const Booking = () => {
                     <CheckCircle className="h-6 w-6 text-psyco-green-DEFAULT" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-medium text-white mb-1">Custom Packages</h3>
-                    <p className="text-gray-300">Speak with our team about bespoke solutions</p>
+                    <h3 className="text-lg font-medium text-white mb-1">Custom Recruitment Plans</h3>
+                    <p className="text-gray-300">Tailored workforce solutions for your specific needs</p>
                   </div>
                 </div>
                 
@@ -200,8 +200,8 @@ const Booking = () => {
                     <CheckCircle className="h-6 w-6 text-psyco-green-DEFAULT" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-medium text-white mb-1">Site Visits</h3>
-                    <p className="text-gray-300">Request a venue assessment before your event</p>
+                    <h3 className="text-lg font-medium text-white mb-1">Legal Consultation</h3>
+                    <p className="text-gray-300">Expert guidance on visa and immigration matters</p>
                   </div>
                 </div>
               </div>

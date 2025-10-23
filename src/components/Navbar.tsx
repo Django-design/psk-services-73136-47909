@@ -29,9 +29,10 @@ const Navbar = () => {
   const navLinks = [
     { name: 'Home', path: '/' },
     { name: 'Recruitment Services', path: '/services' },
+    { name: 'Careers', path: '/careers' },
     { name: 'Blog', path: '/blog' },
     { name: 'Clients & Testimonials', path: '/references' },
-    { name: 'Booking', path: '/booking' },
+    { name: 'Contact', path: '/booking' },
   ];
 
   return (
