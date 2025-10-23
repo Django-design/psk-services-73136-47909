@@ -14,7 +14,7 @@ const Services = () => {
       icon: <Briefcase size={32} />,
       title: "Skilled Workers",
       description: "We provide highly qualified professionals across various specialized fields. Our skilled workforce includes IT professionals, healthcare staff, technicians, engineers, drivers, and hospitality experts trained to international standards.",
-      image: "/lovable-uploads/708f9e32-840d-46a4-aaa4-75ad2689e16f.png",
+      image: "/lovable-uploads/healthcare-workers-hero.jpg",
       features: [
         "IT professionals and software engineers",
         "Healthcare staff and medical technicians",
@@ -29,7 +29,7 @@ const Services = () => {
       icon: <HardHat size={32} />,
       title: "Semi-Skilled Workers",
       description: "Our semi-skilled workforce is trained and experienced in various operational roles. We supply factory workers, construction helpers, warehouse staff, and other semi-skilled personnel who are ready to contribute from day one.",
-      image: "/lovable-uploads/becfc2e3-b59f-4f86-afca-b9f6fc7b7c14.png",
+      image: "/lovable-uploads/construction-workers-hero.jpg",
       features: [
         "Factory and production line workers",
         "Construction helpers and assistants",
@@ -44,7 +44,7 @@ const Services = () => {
       icon: <Users size={32} />,
       title: "Unskilled Workers",
       description: "We provide reliable unskilled laborers who are hardworking, disciplined, and eager to learn. Our workers are perfect for general labor, cleaning, agriculture, and other operational needs across various industries.",
-      image: "/lovable-uploads/03e83f18-76a1-4349-a197-dbde03a93343.png",
+      image: "/lovable-uploads/hospitality-workers-hero.jpg",
       features: [
         "General laborers for various tasks",
         "Professional cleaning staff",

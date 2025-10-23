@@ -12,19 +12,19 @@ const Index = () => {
     title: "Skilled Workers",
     description: "IT professionals, healthcare staff, technicians, engineers, drivers, hospitality experts, and more for specialized roles.",
     icon: <Briefcase size={24} />,
-    imageSrc: "/lovable-uploads/708f9e32-840d-46a4-aaa4-75ad2689e16f.png",
+    imageSrc: "/lovable-uploads/healthcare-workers-hero.jpg",
     link: "/services#skilled"
   }, {
     title: "Semi-Skilled Workers",
     description: "Factory workers, construction helpers, warehouse staff, and other semi-skilled personnel for various industries.",
     icon: <Wrench size={24} />,
-    imageSrc: "/lovable-uploads/becfc2e3-b59f-4f86-afca-b9f6fc7b7c14.png",
+    imageSrc: "/lovable-uploads/construction-workers-hero.jpg",
     link: "/services#semi-skilled"
   }, {
     title: "Unskilled Workers",
     description: "General laborers, cleaners, agriculture workers, and other unskilled workforce for diverse operational needs.",
     icon: <Users size={24} />,
-    imageSrc: "/lovable-uploads/03e83f18-76a1-4349-a197-dbde03a93343.png",
+    imageSrc: "/lovable-uploads/hospitality-workers-hero.jpg",
     link: "/services#unskilled"
   }];
   return <div>

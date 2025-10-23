@@ -8,19 +8,16 @@ const Footer = () => {
           {/* Logo and Description */}
           <div className="space-y-4">
             <div className="flex items-center space-x-2">
-              <div className="h-8 w-8 relative">
-                <img src="/lovable-uploads/8acfad30-aa90-4edd-b779-aafd43058584.png" alt="Psycotik Crew Logo" className="h-full w-full object-contain" />
-              </div>
               <h2 className="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-green-400 to-green-500">
-                Psycotik Crew
+                Best HR Solutions
               </h2>
             </div>
-            <p className="text-gray-300 max-w-md">Government-licensed recruitment agency (License No. 1190) connecting Nepali talent with global opportunities. Over 1,000 successful deployments annually across Europe, Southeast Asia, and the Middle East.</p>
+            <p className="text-gray-300 max-w-md">Government-licensed recruitment agency (License No. 1190) connecting Nepali talent with global opportunities. Over 1,000 successful deployments annually across Europe, North America, and the Middle East.</p>
             <div className="flex space-x-4 pt-2">
               <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-green-400 transition-colors">
                 <Instagram size={20} />
               </a>
-              <a href="https://facebook.com/psicptyk.free" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-green-400 transition-colors">
+              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-green-400 transition-colors">
                 <Facebook size={20} />
               </a>
               <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-green-400 transition-colors">
@@ -41,7 +38,10 @@ const Footer = () => {
                 </NavLink>
               </li>
               <li>
-                <NavLink to="/services" className="text-gray-300 hover:text-green-400 transition-colors">Recruitmennt Services</NavLink>
+                <NavLink to="/services" className="text-gray-300 hover:text-green-400 transition-colors">Recruitment Services</NavLink>
+              </li>
+              <li>
+                <NavLink to="/careers" className="text-gray-300 hover:text-green-400 transition-colors">Careers</NavLink>
               </li>
               <li>
                 <NavLink to="/blog" className="text-gray-300 hover:text-green-400 transition-colors">
@@ -53,7 +53,7 @@ const Footer = () => {
               </li>
               <li>
                 <NavLink to="/booking" className="text-gray-300 hover:text-green-400 transition-colors">
-                  Booking
+                  Contact
                 </NavLink>
               </li>
             </ul>
@@ -67,11 +67,11 @@ const Footer = () => {
             <ul className="space-y-4">
               <li className="flex items-center space-x-3 text-gray-300">
                 <Mail size={16} className="text-green-500" />
-                <span>info@hrsolutions.com.np</span>
+                <span>info@besthrsolutions.com.np</span>
               </li>
               <li className="flex items-start space-x-3 text-gray-300">
                 <span className="text-green-500 mt-1">📞</span>
-                <span>+977-982-999-7364</span>
+                <span>+977-1-4567890</span>
               </li>
               <li className="flex items-start space-x-3 text-gray-300">
                 <span className="text-green-500 mt-1">📍</span>
@@ -83,7 +83,7 @@ const Footer = () => {
 
         <div className="border-t border-green-500/10 mt-12 pt-6 flex flex-col md:flex-row justify-between items-center">
           <p className="text-gray-400 text-sm">
-            © {new Date().getFullYear()} Psycotik Crew. All rights reserved.
+            © {new Date().getFullYear()} Best HR Solutions Pvt. Ltd. All rights reserved.
           </p>
           <div className="flex space-x-6 mt-4 md:mt-0">
             <a href="#" className="text-gray-400 hover:text-green-400 text-sm transition-colors">
