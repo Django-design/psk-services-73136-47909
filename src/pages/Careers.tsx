@@ -195,10 +195,47 @@ const Careers = () => {
       positions: 28,
       description: "Manufacturing machine operators for production facilities.",
       requirements: ["Manufacturing experience", "Machine operation", "Safety compliance", "Quality focus"]
+    },
+    // Ireland
+    {
+      id: 16,
+      country: "Ireland",
+      title: "Senior QA Analyst",
+      location: "Dublin, Ireland",
+      type: "Full-time",
+      category: "Skilled",
+      salary: "€50,000 - €70,000/year",
+      positions: 8,
+      description: "Senior QA Analyst for software testing and quality assurance in tech companies.",
+      requirements: ["QA certification", "Test automation experience", "Agile methodology", "Attention to detail"]
+    },
+    {
+      id: 17,
+      country: "Ireland",
+      title: "Registered Nurses",
+      location: "Cork, Ireland",
+      type: "Full-time",
+      category: "Skilled",
+      salary: "€35,000 - €50,000/year",
+      positions: 20,
+      description: "Registered nurses for hospitals and healthcare facilities across Ireland.",
+      requirements: ["Nursing degree", "NMBI registration", "Clinical experience", "Compassionate care"]
+    },
+    {
+      id: 18,
+      country: "Ireland",
+      title: "Dental Assistants",
+      location: "Galway, Ireland",
+      type: "Full-time",
+      category: "Skilled",
+      salary: "€28,000 - €38,000/year",
+      positions: 12,
+      description: "Dental assistants for private dental clinics and healthcare centers.",
+      requirements: ["Dental assistant certification", "Patient care skills", "Sterilization knowledge", "Professional manner"]
     }
   ];
 
-  const countries = ["all", "Romania", "Croatia", "Cyprus", "Canada", "USA"];
+  const countries = ["all", "Romania", "Croatia", "Cyprus", "Canada", "USA", "Ireland"];
 
   const filteredJobs = selectedCountry === "all" 
     ? jobVacancies 
@@ -216,7 +253,7 @@ const Careers = () => {
           <div className="max-w-3xl">
             <h1 className="text-4xl md:text-5xl font-bold text-white mb-6 animate-fade-in">Global Career Opportunities</h1>
             <p className="text-xl text-gray-300 mb-8 animate-fade-in animation-delay-100">
-              Explore exciting job opportunities across Romania, Croatia, Cyprus, Canada, and USA. Start your international career journey with Best HR Solutions.
+              Explore exciting job opportunities across Romania, Croatia, Cyprus, Canada, USA, and Ireland. Start your international career journey with Best HR Solutions.
             </p>
             <div className="flex flex-wrap gap-4 animate-fade-in animation-delay-200">
               <div className="flex items-center space-x-2 glassmorphism px-4 py-2 rounded-lg">
@@ -225,7 +262,7 @@ const Careers = () => {
               </div>
               <div className="flex items-center space-x-2 glassmorphism px-4 py-2 rounded-lg">
                 <MapPin className="h-5 w-5 text-psyco-green-DEFAULT" />
-                <span className="text-white font-medium">5 Countries</span>
+                <span className="text-white font-medium">6 Countries</span>
               </div>
             </div>
           </div>
