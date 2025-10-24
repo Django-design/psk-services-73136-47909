@@ -14,7 +14,51 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      appointments: {
+        Row: {
+          company: string | null
+          created_at: string
+          date: string
+          email: string
+          id: string
+          inquiry_type: string
+          message: string | null
+          name: string
+          phone: string
+          status: string | null
+          time_slot: string
+          updated_at: string
+        }
+        Insert: {
+          company?: string | null
+          created_at?: string
+          date: string
+          email: string
+          id?: string
+          inquiry_type: string
+          message?: string | null
+          name: string
+          phone: string
+          status?: string | null
+          time_slot: string
+          updated_at?: string
+        }
+        Update: {
+          company?: string | null
+          created_at?: string
+          date?: string
+          email?: string
+          id?: string
+          inquiry_type?: string
+          message?: string | null
+          name?: string
+          phone?: string
+          status?: string | null
+          time_slot?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
