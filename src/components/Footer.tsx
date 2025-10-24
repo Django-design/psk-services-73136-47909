@@ -67,11 +67,11 @@ const Footer = () => {
             <ul className="space-y-4">
               <li className="flex items-center space-x-3 text-gray-300">
                 <Mail size={16} className="text-green-500" />
-                <span>info@besthrsolutions.com.np</span>
+                <span>admin@hrsolutions.com.np</span>
               </li>
               <li className="flex items-start space-x-3 text-gray-300">
                 <span className="text-green-500 mt-1">📞</span>
-                <span>+977-1-4567890</span>
+                <span>+977-9829997364</span>
               </li>
               <li className="flex items-start space-x-3 text-gray-300">
                 <span className="text-green-500 mt-1">📍</span>
