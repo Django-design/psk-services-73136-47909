@@ -14,6 +14,7 @@ import {
 import { CalendarClock, MessageSquare } from 'lucide-react';
 import { format } from 'date-fns';
 import { toast } from '@/hooks/use-toast';
+import { supabase } from '@/integrations/supabase/client';
 
 const availableTimeSlots = [
   '9:00 AM', '10:00 AM', '11:00 AM', '12:00 PM',
@@ -36,6 +37,7 @@ const BookingCalendar = () => {
   const [date, setDate] = useState<Date | undefined>(undefined);
   const [timeSlot, setTimeSlot] = useState<string>('');
   const [inquiryType, setInquiryType] = useState<string>('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -49,7 +51,7 @@ const BookingCalendar = () => {
     setFormData(prev => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
     if (!date || !timeSlot || !inquiryType) {
@@ -61,30 +63,58 @@ const BookingCalendar = () => {
       return;
     }
 
-    // Here you would normally send the data to your backend
-    console.log({
-      date: date ? format(date, 'yyyy-MM-dd') : '',
-      timeSlot,
-      inquiryType,
-      ...formData
-    });
+    setIsSubmitting(true);
 
-    toast({
-      title: "Consultation request submitted!",
-      description: `We'll contact you soon regarding your ${inquiryType} on ${format(date, 'MMMM dd, yyyy')} at ${timeSlot}.`,
-    });
+    try {
+      const { data, error } = await supabase.functions.invoke('book-appointment', {
+        body: {
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          company: formData.company,
+          date: format(date, 'yyyy-MM-dd'),
+          timeSlot: timeSlot,
+          inquiryType: inquiryType,
+          message: formData.message,
+        },
+      });
 
-    // Reset form
-    setDate(undefined);
-    setTimeSlot('');
-    setInquiryType('');
-    setFormData({
-      name: '',
-      email: '',
-      phone: '',
-      company: '',
-      message: ''
-    });
+      if (error) {
+        console.error('Booking error:', error);
+        toast({
+          title: "Booking failed",
+          description: "There was an error submitting your booking. Please try again.",
+          variant: "destructive"
+        });
+        return;
+      }
+
+      toast({
+        title: "Booking confirmed!",
+        description: `Your appointment has been scheduled for ${format(date, 'MMMM dd, yyyy')} at ${timeSlot}. Check your email for confirmation details.`,
+      });
+
+      // Reset form
+      setDate(undefined);
+      setTimeSlot('');
+      setInquiryType('');
+      setFormData({
+        name: '',
+        email: '',
+        phone: '',
+        company: '',
+        message: ''
+      });
+    } catch (error) {
+      console.error('Unexpected error:', error);
+      toast({
+        title: "Error",
+        description: "An unexpected error occurred. Please try again later.",
+        variant: "destructive"
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -206,8 +236,9 @@ const BookingCalendar = () => {
           <Button 
             type="submit" 
             className="w-full bg-psyco-green-DEFAULT hover:bg-psyco-green-dark transition-colors"
+            disabled={isSubmitting}
           >
-            Request Booking
+            {isSubmitting ? 'Submitting...' : 'Request Booking'}
           </Button>
         </form>
       </div>

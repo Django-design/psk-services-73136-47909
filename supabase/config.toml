@@ -1,1 +1,7 @@
 project_id = "gczqcskixlkvityrmhxz"
+
+[functions.book-appointment]
+verify_jwt = false
+
+[functions.get-appointments]
+verify_jwt = false
