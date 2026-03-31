@@ -70,8 +70,8 @@ const Footer = () => {
                 <span>admin@hrsolutions.com.np</span>
               </li>
               <li className="flex items-start space-x-3 text-gray-300">
-                <span className="text-green-500 mt-1">📞</span>
-                <span>+977-9743208282</span>
+                <span className="text-green-500 mt-1">📞WhatsApp</span>
+                <span>+9779743208282</span>
               </li>
               <li className="flex items-start space-x-3 text-gray-300">
                 <span className="text-green-500 mt-1">📍</span>
