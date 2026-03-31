@@ -71,7 +71,7 @@ const Footer = () => {
               </li>
               <li className="flex items-start space-x-3 text-gray-300">
                 <span className="text-green-500 mt-1">📞</span>
-                <span>+977-9829997364</span>
+                <span>+977-9743208282</span>
               </li>
               <li className="flex items-start space-x-3 text-gray-300">
                 <span className="text-green-500 mt-1">📍</span>
