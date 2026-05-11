@@ -122,8 +122,11 @@ const handler = async (req: Request): Promise<Response> => {
     };
 
     try {
+      const FROM_ADDRESS = Deno.env.get("RESEND_FROM") || "Best HR Solutions <noreply@hrsolutions.com.np>";
+      const ADMIN_EMAIL = "admin@hrsolutions.com.np";
+
       await resend.emails.send({
-        from: "Best HR Solutions <onboarding@resend.dev>",
+        from: FROM_ADDRESS,
         to: [data.email],
         subject: "Appointment Confirmation – Best HR Solutions Pvt. Ltd.",
         html: `
@@ -144,10 +147,11 @@ const handler = async (req: Request): Promise<Response> => {
         `,
       });
 
-      await resend.emails.send({
-        from: "Appointment System <onboarding@resend.dev>",
-        to: ["hr@hera.com.np"],
-        subject: "New Appointment Booking",
+      const adminResult = await resend.emails.send({
+        from: FROM_ADDRESS,
+        to: [ADMIN_EMAIL],
+        reply_to: data.email,
+        subject: `New Appointment Booking – ${safe.name}`,
         html: `
           <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
             <h2>New Appointment Booking</h2>

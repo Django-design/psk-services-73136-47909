@@ -12,6 +12,7 @@ import BlogDetail from "./pages/BlogDetail";
 import References from "./pages/References";
 import Booking from "./pages/Booking";
 import AdminAppointments from "./pages/AdminAppointments";
+import AdminVacancies from "./pages/AdminVacancies";
 import Auth from "./pages/Auth";
 import NotFound from "./pages/NotFound";
 import Navbar from "./components/Navbar";
@@ -37,6 +38,7 @@ const App = () => (
             <Route path="/booking" element={<Booking />} />
             <Route path="/auth" element={<Auth />} />
             <Route path="/admin/appointments" element={<AdminAppointments />} />
+            <Route path="/admin/vacancies" element={<AdminVacancies />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </main>
