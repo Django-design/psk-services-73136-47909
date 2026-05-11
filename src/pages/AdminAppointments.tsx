@@ -1,15 +1,10 @@
 import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from '@/hooks/use-toast';
 import { Button } from '@/components/ui/button';
-import { 
-  Table,
-  TableBody,
-  TableCaption,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
+import {
+  Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow,
 } from '@/components/ui/table';
 import { format } from 'date-fns';
 
@@ -28,55 +23,53 @@ interface Appointment {
 }
 
 const AdminAppointments = () => {
+  const navigate = useNavigate();
   const [appointments, setAppointments] = useState<Appointment[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [authChecked, setAuthChecked] = useState(false);
 
   const fetchAppointments = async () => {
     setIsLoading(true);
     try {
       const { data, error } = await supabase.functions.invoke('get-appointments');
-      
       if (error) {
-        console.error('Error fetching appointments:', error);
-        toast({
-          title: "Error",
-          description: "Failed to fetch appointments",
-          variant: "destructive"
-        });
+        toast({ title: 'Error', description: 'Failed to fetch appointments. Admin access required.', variant: 'destructive' });
         return;
       }
-
-      if (data && data.appointments) {
-        setAppointments(data.appointments);
-        toast({
-          title: "Success",
-          description: `Loaded ${data.count} appointments`,
-        });
-      }
-    } catch (error) {
-      console.error('Unexpected error:', error);
-      toast({
-        title: "Error",
-        description: "An unexpected error occurred",
-        variant: "destructive"
-      });
+      if (data?.appointments) setAppointments(data.appointments);
+    } catch {
+      toast({ title: 'Error', description: 'An unexpected error occurred', variant: 'destructive' });
     } finally {
       setIsLoading(false);
     }
   };
 
   useEffect(() => {
-    fetchAppointments();
-  }, []);
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (!session) navigate('/auth');
+    });
 
-  if (isLoading) {
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      if (!session) {
+        navigate('/auth');
+        return;
+      }
+      setAuthChecked(true);
+      fetchAppointments();
+    });
+
+    return () => subscription.unsubscribe();
+  }, [navigate]);
+
+  const handleLogout = async () => {
+    await supabase.auth.signOut();
+    navigate('/auth');
+  };
+
+  if (!authChecked || isLoading) {
     return (
-      <div className="min-h-screen py-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center">
-            <h1 className="text-3xl font-bold mb-4">Loading appointments...</h1>
-          </div>
-        </div>
+      <div className="min-h-screen py-20 px-4 text-center">
+        <h1 className="text-3xl font-bold">Loading...</h1>
       </div>
     );
   }
@@ -86,76 +79,46 @@ const AdminAppointments = () => {
       <div className="max-w-7xl mx-auto">
         <div className="flex justify-between items-center mb-8">
           <h1 className="text-3xl font-bold">Appointments Dashboard</h1>
-          <Button 
-            onClick={fetchAppointments}
-            className="bg-psyco-green-DEFAULT hover:bg-psyco-green-dark"
-          >
-            Refresh
-          </Button>
+          <div className="flex gap-2">
+            <Button onClick={fetchAppointments}>Refresh</Button>
+            <Button variant="outline" onClick={handleLogout}>Log out</Button>
+          </div>
         </div>
-        
+
         <div className="glassmorphism p-6">
           <Table>
             <TableCaption>
-              {appointments.length > 0 
-                ? `Total appointments: ${appointments.length}`
-                : 'No appointments found'}
+              {appointments.length > 0 ? `Total appointments: ${appointments.length}` : 'No appointments found'}
             </TableCaption>
             <TableHeader>
               <TableRow>
-                <TableHead>Date</TableHead>
-                <TableHead>Time</TableHead>
-                <TableHead>Name</TableHead>
-                <TableHead>Email</TableHead>
-                <TableHead>Phone</TableHead>
-                <TableHead>Company</TableHead>
-                <TableHead>Inquiry Type</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead>Created</TableHead>
+                <TableHead>Date</TableHead><TableHead>Time</TableHead><TableHead>Name</TableHead>
+                <TableHead>Email</TableHead><TableHead>Phone</TableHead><TableHead>Company</TableHead>
+                <TableHead>Inquiry Type</TableHead><TableHead>Status</TableHead><TableHead>Created</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
-              {appointments.map((appointment) => (
-                <TableRow key={appointment.id}>
-                  <TableCell>
-                    {format(new Date(appointment.date), 'MMM dd, yyyy')}
-                  </TableCell>
-                  <TableCell>{appointment.time_slot}</TableCell>
-                  <TableCell>{appointment.name}</TableCell>
-                  <TableCell>{appointment.email}</TableCell>
-                  <TableCell>{appointment.phone}</TableCell>
-                  <TableCell>{appointment.company || '-'}</TableCell>
-                  <TableCell>{appointment.inquiry_type}</TableCell>
+              {appointments.map((a) => (
+                <TableRow key={a.id}>
+                  <TableCell>{format(new Date(a.date), 'MMM dd, yyyy')}</TableCell>
+                  <TableCell>{a.time_slot}</TableCell>
+                  <TableCell>{a.name}</TableCell>
+                  <TableCell>{a.email}</TableCell>
+                  <TableCell>{a.phone}</TableCell>
+                  <TableCell>{a.company || '-'}</TableCell>
+                  <TableCell>{a.inquiry_type}</TableCell>
                   <TableCell>
                     <span className={`px-2 py-1 rounded text-xs ${
-                      appointment.status === 'pending' 
-                        ? 'bg-yellow-500/20 text-yellow-400' 
-                        : 'bg-green-500/20 text-green-400'
-                    }`}>
-                      {appointment.status}
-                    </span>
+                      a.status === 'pending' ? 'bg-yellow-500/20 text-yellow-400' : 'bg-green-500/20 text-green-400'
+                    }`}>{a.status}</span>
                   </TableCell>
                   <TableCell className="text-sm text-gray-400">
-                    {format(new Date(appointment.created_at), 'MMM dd, HH:mm')}
+                    {format(new Date(a.created_at), 'MMM dd, HH:mm')}
                   </TableCell>
                 </TableRow>
               ))}
             </TableBody>
           </Table>
-          
-          {appointments.length > 0 && (
-            <div className="mt-6 p-4 bg-psyco-black-card rounded-lg">
-              <h3 className="text-lg font-semibold mb-2">Meeting Link</h3>
-              <a 
-                href="https://calendar.app.google/TDh7HKfhHfkBV8tJ6" 
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-psyco-green-DEFAULT hover:underline"
-              >
-                https://calendar.app.google/TDh7HKfhHfkBV8tJ6
-              </a>
-            </div>
-          )}
         </div>
       </div>
     </div>
