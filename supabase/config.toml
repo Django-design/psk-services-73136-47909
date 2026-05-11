@@ -4,4 +4,4 @@ project_id = "gczqcskixlkvityrmhxz"
 verify_jwt = false
 
 [functions.get-appointments]
-verify_jwt = false
+verify_jwt = true
