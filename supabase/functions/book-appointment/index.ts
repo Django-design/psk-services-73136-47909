@@ -168,6 +168,7 @@ const handler = async (req: Request): Promise<Response> => {
           </div>
         `,
       });
+      console.log("Admin notification result:", JSON.stringify(adminResult));
     } catch (emailErr) {
       console.error("Email send error:", emailErr);
       // Don't fail the booking if email fails
