@@ -59,6 +59,54 @@ export type Database = {
         }
         Relationships: []
       }
+      job_vacancies: {
+        Row: {
+          active: boolean
+          category: string
+          country: string
+          created_at: string
+          description: string
+          id: string
+          location: string
+          positions: number
+          requirements: string[]
+          salary: string
+          title: string
+          type: string
+          updated_at: string
+        }
+        Insert: {
+          active?: boolean
+          category: string
+          country: string
+          created_at?: string
+          description: string
+          id?: string
+          location: string
+          positions?: number
+          requirements?: string[]
+          salary: string
+          title: string
+          type: string
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          category?: string
+          country?: string
+          created_at?: string
+          description?: string
+          id?: string
+          location?: string
+          positions?: number
+          requirements?: string[]
+          salary?: string
+          title?: string
+          type?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           created_at: string
