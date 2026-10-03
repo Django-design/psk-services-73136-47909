@@ -113,7 +113,20 @@ const Careers = () => {
       <section className="py-16 px-6 md:px-12">
         <div className="max-w-7xl mx-auto">
           {loading ? (
-            <p className="text-center text-gray-400">Loading vacancies...</p>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6" aria-busy="true" aria-label="Loading vacancies">
+              {Array.from({ length: 6 }).map((_, i) => (
+                <div key={i} className="glassmorphism p-6 space-y-4">
+                  <Skeleton className="h-6 w-2/3" />
+                  <Skeleton className="h-4 w-1/3" />
+                  <Skeleton className="h-4 w-full" />
+                  <Skeleton className="h-4 w-5/6" />
+                  <div className="flex gap-2 pt-2">
+                    <Skeleton className="h-8 w-24" />
+                    <Skeleton className="h-8 w-24" />
+                  </div>
+                </div>
+              ))}
+            </div>
           ) : filteredJobs.length === 0 ? (
             <p className="text-center text-gray-400">No vacancies match your search.</p>
           ) : (
