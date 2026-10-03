@@ -1,6 +1,9 @@
 import React, { useEffect } from "react";
 import HeroSection from "@/components/HeroSection";
 import ServiceCard from "@/components/ServiceCard";
+import TrustBar from "@/components/TrustBar";
+import ManpowerInquiryForm from "@/components/ManpowerInquiryForm";
+import { hireCountries } from "@/data/hireCountries";
 import { Link } from "react-router-dom";
 import { Users, Briefcase, HardHat, Building2, MoveRight, Stethoscope, Wrench, Hotel } from "lucide-react";
 const Index = () => {
@@ -29,6 +32,24 @@ const Index = () => {
   }];
   return <div>
       <HeroSection />
+      <TrustBar />
+
+      <section id="request-manpower" className="py-20 px-6 md:px-12 scroll-mt-24">
+        <div className="max-w-4xl mx-auto">
+          <div className="text-center mb-10">
+            <h2 className="text-3xl font-bold text-foreground mb-2">Manpower Requirement Calculator</h2>
+            <p className="text-muted-foreground">Tell us what you need in four quick steps and get a tailored quote.</p>
+          </div>
+          <ManpowerInquiryForm />
+          <div className="flex flex-wrap justify-center gap-3 mt-8">
+            {hireCountries.map((c) => (
+              <Link key={c.slug} to={`/hire-for-${c.slug}`} className="text-sm border border-border rounded-full px-4 py-1.5 text-muted-foreground hover:text-foreground hover:border-primary">
+                Hire for {c.name}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
       
       {/* Services Section */}
       <section className="py-20 px-6 md:px-12">

@@ -42,20 +42,20 @@ const HeroSection = () => {
               </div>
             </div>
             
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight text-glow mb-6 px-2">
-              Connecting Nepali <span className="text-green-500">Talent</span><br className="hidden sm:block" /> with Global Opportunities
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.1] tracking-tight text-foreground mb-6 px-2">
+              Hire Reliable <span className="text-primary">Nepali Workforce</span><br className="hidden sm:block" /> for Your Business
             </h1>
             
-            <p className="text-base sm:text-lg md:text-xl text-gray-300 mb-8 px-4 max-w-3xl mx-auto leading-relaxed">
-              Government-licensed recruitment agency (License No. 1190, Nepal) providing skilled, semi-skilled, and unskilled manpower to global markets. From construction and hospitality to healthcare and IT — we deliver reliable workforce solutions worldwide.
+            <p className="text-base sm:text-lg md:text-xl text-muted-foreground mb-8 px-4 max-w-3xl mx-auto leading-relaxed">
+              Government-licensed recruitment agency (License No. 1190, Nepal) supplying skilled, semi-skilled and unskilled manpower to employers in Europe, the Gulf and North America.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center px-4">
-              <Link to="/booking" className="bg-green-500 hover:bg-green-700 text-white font-medium py-3 px-6 sm:px-8 rounded-lg transition-all duration-300 flex items-center justify-center btn-glow text-sm sm:text-base">
-                Contact Us
-                <MoveRight className="ml-2 h-4 w-4 sm:h-5 sm:w-5" />
-              </Link>
-              <Link to="/services" className="bg-transparent border border-green-500 text-green-500 hover:bg-green-500/10 font-medium py-3 px-6 sm:px-8 rounded-lg transition-all duration-300 flex items-center justify-center text-sm sm:text-base">
+              <a href="#request-manpower" className="bg-primary text-primary-foreground font-semibold py-3.5 px-8 rounded-lg shadow-lg shadow-primary/30 hover:opacity-90 transition-all flex items-center justify-center btn-glow">
+                Request Manpower
+                <MoveRight className="ml-2 h-5 w-5" />
+              </a>
+              <Link to="/services" className="border border-border text-muted-foreground hover:text-foreground hover:border-foreground/40 font-medium py-3.5 px-8 rounded-lg transition-all flex items-center justify-center">
                 Explore Services
               </Link>
             </div>

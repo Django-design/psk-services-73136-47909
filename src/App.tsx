@@ -17,6 +17,8 @@ import Auth from "./pages/Auth";
 import NotFound from "./pages/NotFound";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import HireFor from "./pages/HireFor";
+import { hireCountries } from "./data/hireCountries";
 
 const queryClient = new QueryClient();
 
@@ -39,6 +41,9 @@ const App = () => (
             <Route path="/auth" element={<Auth />} />
             <Route path="/admin/appointments" element={<AdminAppointments />} />
             <Route path="/admin/vacancies" element={<AdminVacancies />} />
+            {hireCountries.map((c) => (
+              <Route key={c.slug} path={`/hire-for-${c.slug}`} element={<HireFor slug={c.slug} />} />
+            ))}
             <Route path="*" element={<NotFound />} />
           </Routes>
         </main>
