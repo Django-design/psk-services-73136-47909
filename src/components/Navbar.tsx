@@ -26,14 +26,21 @@ const Navbar = () => {
     setIsOpen(false);
   }, [location.pathname]);
 
-  const navLinks = [
-    { name: 'Home', path: '/' },
-    { name: 'Recruitment Services', path: '/services' },
-    { name: 'Careers', path: '/careers' },
-    { name: 'Blog', path: '/blog' },
-    { name: 'Clients & Testimonials', path: '/references' },
-    { name: 'Contact', path: '/booking' },
-  ];
+  const isCandidate = location.pathname.startsWith('/careers');
+  const navLinks = isCandidate
+    ? [
+        { name: 'Vacancies', path: '/careers' },
+        { name: 'Blog', path: '/blog' },
+        { name: 'Contact', path: '/booking' },
+      ]
+    : [
+        { name: 'Home', path: '/' },
+        { name: 'Recruitment Services', path: '/services' },
+        { name: 'Hire for Romania', path: '/hire-for-romania' },
+        { name: 'Clients & Testimonials', path: '/references' },
+        { name: 'Blog', path: '/blog' },
+        { name: 'Contact', path: '/booking' },
+      ];
 
   return (
     <nav
@@ -42,6 +49,14 @@ const Navbar = () => {
         scrolled ? 'glassmorphism bg-opacity-80' : 'bg-transparent'
       )}
     >
+      <div className="max-w-7xl mx-auto flex justify-end gap-1 mb-2 text-xs">
+        <NavLink to="/" end className={({ isActive }) => cn('px-3 py-1 rounded-full transition-colors', isActive || location.pathname.startsWith('/hire-for') || location.pathname === '/services' ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground')}>
+          For International Employers
+        </NavLink>
+        <NavLink to="/careers" className={({ isActive }) => cn('px-3 py-1 rounded-full transition-colors', isActive ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground')}>
+          For Job Seekers
+        </NavLink>
+      </div>
       <div className="max-w-7xl mx-auto flex items-center justify-between">
         <NavLink to="/" className="flex items-center">
           <h1 className="text-white text-xl md:text-2xl font-bold tracking-wide hover:text-green-400 transition-colors">
