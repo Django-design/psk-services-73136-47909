@@ -107,6 +107,51 @@ export type Database = {
         }
         Relationships: []
       }
+      manpower_inquiries: {
+        Row: {
+          company_name: string
+          contact_name: string
+          created_at: string
+          destination_country: string
+          email: string
+          headcount: string
+          id: string
+          industry: string
+          message: string | null
+          phone: string | null
+          skill_tier: string
+          timeline: string
+        }
+        Insert: {
+          company_name: string
+          contact_name: string
+          created_at?: string
+          destination_country: string
+          email: string
+          headcount: string
+          id?: string
+          industry: string
+          message?: string | null
+          phone?: string | null
+          skill_tier: string
+          timeline: string
+        }
+        Update: {
+          company_name?: string
+          contact_name?: string
+          created_at?: string
+          destination_country?: string
+          email?: string
+          headcount?: string
+          id?: string
+          industry?: string
+          message?: string | null
+          phone?: string | null
+          skill_tier?: string
+          timeline?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           created_at: string
