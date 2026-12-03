@@ -3,93 +3,194 @@
 @tailwind utilities;
 
 @layer base {
+  /* Best HR Solutions design system: light, editorial, high-contrast */
   :root {
+    --background: 40 30% 98%;
+    --foreground: 222 40% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 40% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 40% 12%;
+
+    --primary: 222 62% 20%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 40 22% 94%;
+    --secondary-foreground: 222 40% 16%;
+
+    --muted: 40 18% 94%;
+    --muted-foreground: 222 14% 38%;
+
+    --accent: 40 22% 93%;
+    --accent-foreground: 222 40% 16%;
+
+    --destructive: 0 72% 46%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 36 14% 86%;
+    --input: 36 14% 80%;
+    --ring: 222 62% 30%;
+
+    --cta: 350 78% 40%;
+    --cta-foreground: 0 0% 100%;
+    --ok: 156 62% 26%;
+
+    --radius: 0.5rem;
+
+    --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+
+  /* Legacy portal pages (careers, booking, admin, auth) keep their original dark theme */
+  .legacy-dark {
     --background: 0 0% 7%;
     --foreground: 0 0% 98%;
-
     --card: 0 0% 12%;
     --card-foreground: 0 0% 98%;
-
     --popover: 0 0% 12%;
     --popover-foreground: 0 0% 98%;
-
     --primary: 160 84% 39%;
     --primary-foreground: 0 0% 98%;
-
     --secondary: 160 84% 39%;
     --secondary-foreground: 0 0% 98%;
-
     --muted: 0 0% 16%;
     --muted-foreground: 0 0% 70%;
-
     --accent: 160 84% 39%;
     --accent-foreground: 0 0% 98%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-
     --border: 0 0% 20%;
     --input: 0 0% 20%;
     --ring: 160 84% 39%;
-
     --radius: 0.75rem;
+    --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+    --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: var(--font-body);
   }
 
   * {
     @apply border-border;
   }
 
-  body {
-    @apply bg-background text-foreground antialiased font-boldonse;
-    font-feature-settings: "ss01", "ss02", "cv01", "cv02", "cv03";
-  }
-
   html {
-    @apply scroll-smooth font-boldonse;
+    @apply scroll-smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
   }
 }
 
 @layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-6xl px-5 md:px-8;
+  }
+
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground;
+  }
+
+  .rule {
+    @apply border-t border-border;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-5 py-3 text-sm font-semibold transition-colors;
+  }
+
+  .btn-cta {
+    @apply btn;
+    background: hsl(var(--cta));
+    color: hsl(var(--cta-foreground));
+  }
+  .btn-cta:hover {
+    background: hsl(350 78% 33%);
+  }
+
+  .btn-primary {
+    @apply btn bg-primary text-primary-foreground hover:opacity-90;
+  }
+
+  .btn-line {
+    @apply btn border border-foreground/25 bg-transparent text-foreground hover:bg-foreground/5;
+  }
+
+  .panel {
+    @apply rounded-lg border border-border bg-card;
+  }
+
+  .field {
+    @apply w-full rounded-md border border-input bg-white px-3 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/70;
+  }
+  .field:focus {
+    @apply outline-none ring-2 ring-ring/40 border-ring;
+  }
+
+  .badge {
+    @apply inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold;
+  }
+
+  .prose-article p {
+    @apply mb-4 text-[17px] leading-8 text-foreground/90;
+  }
+
+  /* Utilities retained for legacy portal pages */
   .glassmorphism {
     @apply backdrop-blur-lg bg-black/70 border border-green-500/10 rounded-xl;
     box-shadow: 0 4px 30px rgba(16, 185, 129, 0.1);
   }
-  
+
   .card-hover {
     @apply transition-all duration-300 hover:translate-y-[-5px] hover:shadow-lg;
     box-shadow: 0 4px 10px rgba(16, 185, 129, 0);
   }
-  
+
   .card-hover:hover {
     box-shadow: 0 8px 20px rgba(16, 185, 129, 0.2);
   }
-  
+
   .btn-glow {
     @apply relative overflow-hidden;
   }
-  
+
   .btn-glow::after {
     @apply content-[''] absolute top-0 left-[-100%] z-0 w-[200%] h-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-all duration-500;
   }
-  
+
   .btn-glow:hover::after {
     @apply left-[100%];
   }
-  
+
   .text-glow {
     text-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
   }
-  
+
   .section-padding {
     @apply py-20 px-6 md:px-12 lg:px-24;
   }
-  
+
   .link-hover {
     position: relative;
   }
-  
+
   .link-hover::after {
     content: '';
     position: absolute;
@@ -100,7 +201,7 @@
     background-color: #10B981;
     transition: all 0.3s;
   }
-  
+
   .link-hover:hover::after {
     width: 100%;
   }
@@ -125,20 +226,16 @@
   @apply bg-green-500/10 text-white;
 }
 
-/* Custom scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  @apply bg-gray-900;
+  background: hsl(40 20% 95%);
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-green-700 rounded-full;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  @apply bg-green-500;
+  background: hsl(222 14% 70%);
+  border-radius: 9999px;
 }

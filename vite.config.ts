@@ -2,7 +2,9 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
 import { componentTagger } from "lovable-tagger";
-import sitemap from 'vite-plugin-sitemap'; // 1. Import the sitemap plugin
+import sitemap from 'vite-plugin-sitemap';
+import { countries } from "./src/data/countries";
+import { blogPosts } from "./src/data/blogPosts";
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
@@ -13,17 +15,18 @@ export default defineConfig(({ mode }) => ({
   plugins: [
     react(),
     mode === 'development' && componentTagger(),
-    // 2. Add the Sitemap configuration
     sitemap({
       hostname: 'https://hrsolutions.com.np',
       dynamicRoutes: [
         '/',
-        '/about',
-        '/services',
-        '/careers',
+        '/employers',
+        '/countries',
+        ...countries.map((c) => `/countries/${c.slug}`),
         '/blog',
+        ...blogPosts.map((p) => `/blog/${p.slug}`),
+        '/about',
         '/contact',
-        '/bulgaria-recruitment-2026'
+        '/careers',
       ],
     }),
   ].filter(Boolean),

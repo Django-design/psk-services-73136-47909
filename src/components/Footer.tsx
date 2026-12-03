@@ -1,100 +1,52 @@
-import React from 'react';
-import { NavLink } from 'react-router-dom';
-import { Mail, Facebook, Instagram, Youtube } from 'lucide-react';
-const Footer = () => {
-  return <footer className="bg-black border-t border-green-500/10">
-      <div className="max-w-7xl mx-auto px-6 md:px-12 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
-          {/* Logo and Description */}
-          <div className="space-y-4">
-            <div className="flex items-center space-x-2">
-              <h2 className="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-green-400 to-green-500">
-                Best HR Solutions
-              </h2>
-            </div>
-            <p className="text-gray-300 max-w-md">Government-licensed recruitment agency (License No. 1190) connecting Nepali talent with global opportunities. Over 1,000 successful deployments annually across Europe, North America, and the Middle East.</p>
-            <div className="flex space-x-4 pt-2">
-              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-green-400 transition-colors">
-                <Instagram size={20} />
-              </a>
-              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-green-400 transition-colors">
-                <Facebook size={20} />
-              </a>
-              <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-green-400 transition-colors">
-                <Youtube size={20} />
-              </a>
-            </div>
-          </div>
+import { Link } from 'react-router-dom';
+import { COMPANY, whatsappLink } from '@/data/company';
+import { gulfCountries, europeCountries } from '@/data/countries';
 
-          {/* Quick Links */}
-          <div>
-            <h3 className="text-white font-medium mb-4 pb-2 border-b border-green-500/10">
-              Quick Links
-            </h3>
-            <ul className="space-y-2">
-              <li>
-                <NavLink to="/" className="text-gray-300 hover:text-green-400 transition-colors">
-                  Home
-                </NavLink>
-              </li>
-              <li>
-                <NavLink to="/services" className="text-gray-300 hover:text-green-400 transition-colors">Recruitment Services</NavLink>
-              </li>
-              <li>
-                <NavLink to="/careers" className="text-gray-300 hover:text-green-400 transition-colors">Careers</NavLink>
-              </li>
-              <li>
-                <NavLink to="/blog" className="text-gray-300 hover:text-green-400 transition-colors">
-                  Blog
-                </NavLink>
-              </li>
-              <li>
-                <NavLink to="/references" className="text-gray-300 hover:text-green-400 transition-colors">Clients &amp; Testimonials</NavLink>
-              </li>
-              <li>
-                <NavLink to="/booking" className="text-gray-300 hover:text-green-400 transition-colors">
-                  Contact
-                </NavLink>
-              </li>
-            </ul>
-          </div>
-
-          {/* Contact Info */}
-          <div>
-            <h3 className="text-white font-medium mb-4 pb-2 border-b border-green-500/10">
-              Contact Us
-            </h3>
-            <ul className="space-y-4">
-              <li className="flex items-center space-x-3 text-gray-300">
-                <Mail size={16} className="text-green-500" />
-                <span>admin@hrsolutions.com.np</span>
-              </li>
-              <li className="flex items-start space-x-3 text-gray-300">
-                <span className="text-green-500 mt-1">📞WhatsApp</span>
-                <span>+9779743208282</span>
-              </li>
-              <li className="flex items-start space-x-3 text-gray-300">
-                <span className="text-green-500 mt-1">📍</span>
-                <span>Kathmandu, Nepal</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div className="border-t border-green-500/10 mt-12 pt-6 flex flex-col md:flex-row justify-between items-center">
-          <p className="text-gray-400 text-sm">
-            © {new Date().getFullYear()} Best HR Solutions Pvt. Ltd. All rights reserved.
-          </p>
-          <div className="flex space-x-6 mt-4 md:mt-0">
-            <a href="#" className="text-gray-400 hover:text-green-400 text-sm transition-colors">
-              Privacy Policy
-            </a>
-            <a href="#" className="text-gray-400 hover:text-green-400 text-sm transition-colors">
-              Terms of Service
-            </a>
-          </div>
-        </div>
+const Footer = () => (
+  <footer className="mt-24 border-t border-border bg-primary text-primary-foreground">
+    <div className="wrap grid gap-10 py-14 md:grid-cols-12">
+      <div className="md:col-span-4">
+        <p className="text-2xl font-semibold" style={{ fontFamily: 'var(--font-display)' }}>{COMPANY.name}</p>
+        <p className="mt-3 max-w-sm text-sm text-primary-foreground/75">
+          Licensed overseas recruitment and workforce solutions from Nepal for employers in the Gulf, the Middle East and Europe.
+        </p>
+        <dl className="mt-5 space-y-1.5 text-sm text-primary-foreground/85">
+          <div><dt className="inline font-semibold">Licence: </dt><dd className="inline">DoFE No. {COMPANY.licence}</dd></div>
+          {COMPANY.registrationNo && <div><dt className="inline font-semibold">Registration: </dt><dd className="inline">{COMPANY.registrationNo}</dd></div>}
+          <div><dt className="inline font-semibold">Office: </dt><dd className="inline">{COMPANY.address || COMPANY.city}</dd></div>
+          <div><dt className="inline font-semibold">Email: </dt><dd className="inline"><a className="underline" href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></dd></div>
+          <div><dt className="inline font-semibold">WhatsApp: </dt><dd className="inline"><a className="underline" href={whatsappLink()} target="_blank" rel="noopener noreferrer">{COMPANY.phoneDisplay}</a></dd></div>
+        </dl>
       </div>
-    </footer>;
-};
+
+      <div className="md:col-span-2">
+        <p className="eyebrow mb-3 text-primary-foreground/60">Gulf / Middle East</p>
+        <ul className="space-y-1.5 text-sm">
+          {gulfCountries.map((c) => <li key={c.slug}><Link className="text-primary-foreground/85 hover:underline" to={`/countries/${c.slug}`}>{c.short}</Link></li>)}
+        </ul>
+      </div>
+      <div className="md:col-span-2">
+        <p className="eyebrow mb-3 text-primary-foreground/60">Europe</p>
+        <ul className="space-y-1.5 text-sm">
+          {europeCountries.map((c) => <li key={c.slug}><Link className="text-primary-foreground/85 hover:underline" to={`/countries/${c.slug}`}>{c.short}</Link></li>)}
+        </ul>
+      </div>
+      <div className="md:col-span-2">
+        <p className="eyebrow mb-3 text-primary-foreground/60">Company</p>
+        <ul className="space-y-1.5 text-sm">
+          {[['/employers', 'For Employers'], ['/countries', 'All countries'], ['/blog', 'Insights'], ['/about', 'About'], ['/contact', 'Contact'], ['/careers', 'Job seekers']].map(([to, l]) => (
+            <li key={to}><Link className="text-primary-foreground/85 hover:underline" to={to}>{l}</Link></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+    <div className="border-t border-primary-foreground/15">
+      <div className="wrap flex flex-col gap-2 py-5 text-xs text-primary-foreground/65 md:flex-row md:justify-between">
+        <p>© {new Date().getFullYear()} {COMPANY.name}. All rights reserved.</p>
+        <p>Timelines and corridor status are indicative and depend on government decisions. Always confirm current rules before mobilisation.</p>
+      </div>
+    </div>
+  </footer>
+);
+
 export default Footer;

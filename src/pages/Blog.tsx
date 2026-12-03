@@ -1,196 +1,69 @@
+import { useMemo, useState } from 'react';
+import { Search } from 'lucide-react';
+import { useSeo } from '@/hooks/useSeo';
+import { blogPosts } from '@/data/blogPosts';
+import { countries, findCountry } from '@/data/countries';
+import { PostCard } from '@/components/siteParts';
+import InquiryForm from '@/components/InquiryForm';
 
-import React, { useEffect, useState } from "react";
-import BlogPost from "@/components/BlogPost";
-import { Search } from "lucide-react";
-import { Input } from "@/components/ui/input";
+type Filter = 'All' | 'Gulf / Middle East' | 'Europe' | 'Employer Guides';
+const filters: Filter[] = ['All', 'Gulf / Middle East', 'Europe', 'Employer Guides'];
 
 const Blog = () => {
-  // Scroll to top on page load
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-  
-  const [searchTerm, setSearchTerm] = useState("");
-  
-  const blogPosts = [
-    {
-      id: "nepal-workforce-advantage",
-      title: "Why Nepali Workers Excel in Global Markets",
-      excerpt: "Discover the unique qualities that make Nepali workers highly sought after worldwide - from their renowned discipline and loyalty to their exceptional work ethic and adaptability.",
-      date: "March 15, 2024",
-      readTime: "6 min read",
-      author: "HR Team",
-      category: "Recruitment",
-      imageSrc: "/lovable-uploads/8dced82a-6a2c-48ee-a060-463c28764183.png",
-      featured: true
-    },
-    {
-      id: "2",
-      title: "Navigating EU Work Visa Requirements",
-      excerpt: "A comprehensive guide to understanding European Union work visa requirements and how our in-house legal team ensures smooth processing for your workforce.",
-      date: "February 22, 2024",
-      readTime: "7 min read",
-      author: "Legal Department",
-      category: "Legal",
-      imageSrc: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&q=80"
-    },
-    {
-      id: "3",
-      title: "Construction Sector Workforce Solutions",
-      excerpt: "How we've successfully deployed over 500 skilled and semi-skilled workers to major construction projects across Europe and the Middle East.",
-      date: "March 10, 2024",
-      readTime: "6 min read",
-      author: "Recruitment Team",
-      category: "Industry",
-      imageSrc: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&q=80"
-    },
-    {
-      id: "4",
-      title: "Healthcare Staffing: Meeting International Standards",
-      excerpt: "Our approach to recruiting qualified healthcare professionals who meet stringent international certification and competency requirements.",
-      date: "April 5, 2024",
-      readTime: "8 min read",
-      author: "Healthcare Division",
-      category: "Healthcare",
-      imageSrc: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80"
-    },
-    {
-      id: "5",
-      title: "The Role of Pre-Deployment Training",
-      excerpt: "How comprehensive training programs ensure your workforce is ready to contribute from day one, reducing onboarding time and costs.",
-      date: "May 18, 2024",
-      readTime: "4 min read",
-      author: "Training Department",
-      category: "Training",
-      imageSrc: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80"
-    },
-    {
-      id: "6",
-      title: "Success Story: IT Team Augmentation in Southeast Asia",
-      excerpt: "A case study on how we successfully recruited and deployed 50+ skilled IT professionals for a rapidly growing tech company.",
-      date: "June 30, 2024",
-      readTime: "9 min read",
-      author: "Case Studies",
-      category: "Success",
-      imageSrc: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&q=80"
-    }
-  ];
-  
-  const categories = [
-    "All",
-    "Recruitment",
-    "Legal",
-    "Industry",
-    "Healthcare",
-    "Training",
-    "Success"
-  ];
-  
-  const [activeCategory, setActiveCategory] = useState("All");
-  
-  const filteredPosts = blogPosts.filter(post => {
-    const matchesSearch = post.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      post.excerpt.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      post.author.toLowerCase().includes(searchTerm.toLowerCase());
-      
-    const matchesCategory = activeCategory === "All" || post.category === activeCategory;
-    
-    return matchesSearch && matchesCategory;
+  const [filter, setFilter] = useState<Filter>('All');
+  const [country, setCountry] = useState('');
+  const [q, setQ] = useState('');
+  useSeo({
+    title: 'Employer Insights: Hiring Nepali Workers in the Gulf and Europe',
+    description: 'Practical, country-specific guides for employers hiring Nepali workers: compliance, timelines, retention and regional hiring trends across the Gulf, Middle East and Europe.',
+    path: '/blog',
   });
 
+  const list = useMemo(() => {
+    const term = q.trim().toLowerCase();
+    return blogPosts.filter((p) =>
+      (filter === 'All' || p.category === filter) &&
+      (!country || p.countries.includes(country)) &&
+      (!term || (p.title + ' ' + p.excerpt + ' ' + p.countries.map((c) => findCountry(c)?.short ?? '').join(' ')).toLowerCase().includes(term)),
+    );
+  }, [filter, country, q]);
+
   return (
-    <div className="pt-20">
-      {/* Hero Section */}
-      <section className="bg-psyco-black-light py-16 px-6 md:px-12">
-        <div className="max-w-7xl mx-auto">
-          <div className="max-w-3xl">
-            <h1 className="text-4xl md:text-5xl font-bold text-white mb-6 animate-fade-in">Recruitment Insights & News</h1>
-            <p className="text-xl text-gray-300 mb-8 animate-fade-in animation-delay-100">
-              Expert insights on global workforce recruitment, visa processing, and industry trends from our experienced team
-            </p>
+    <>
+      <section className="border-b border-border">
+        <div className="wrap py-14">
+          <p className="eyebrow mb-3">Employer insights</p>
+          <h1 className="max-w-3xl text-4xl font-semibold md:text-5xl">Hiring Nepali workers: country guides and employer playbooks.</h1>
+          <div className="mt-8 flex flex-wrap gap-2" role="tablist" aria-label="Filter articles">
+            {filters.map((f) => (
+              <button key={f} role="tab" aria-selected={filter === f} onClick={() => setFilter(f)}
+                className={`rounded-full border px-4 py-2 text-sm font-semibold ${filter === f ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card hover:bg-muted'}`}>{f}</button>
+            ))}
           </div>
-          
-          <div className="flex flex-col md:flex-row gap-4 items-center animate-fade-in animation-delay-200">
-            <div className="relative w-full md:w-1/2">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={18} />
-              <Input
-                type="text"
-                placeholder="Search articles..."
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="pl-10 bg-psyco-black-DEFAULT border-psyco-green-muted/50 w-full"
-              />
+          <div className="mt-5 grid gap-3 md:max-w-2xl md:grid-cols-2">
+            <div className="relative">
+              <Search className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-muted-foreground" aria-hidden />
+              <input className="field pl-9" type="search" placeholder="Search articles" aria-label="Search articles" value={q} onChange={(e) => setQ(e.target.value)} />
             </div>
-            
-            <div className="w-full md:w-1/2 flex gap-2 overflow-x-auto pb-2 no-scrollbar flex-nowrap md:justify-end">
-              {categories.map(category => (
-                <button
-                  key={category}
-                  onClick={() => setActiveCategory(category)}
-                  className={`px-4 py-2 rounded-full whitespace-nowrap transition-colors ${
-                    activeCategory === category
-                      ? "bg-psyco-green-DEFAULT text-white"
-                      : "bg-psyco-black-DEFAULT text-gray-300 hover:bg-psyco-black-card"
-                  }`}
-                >
-                  {category}
-                </button>
-              ))}
-            </div>
+            <select className="field" aria-label="Filter by country" value={country} onChange={(e) => setCountry(e.target.value)}>
+              <option value="">All countries</option>
+              {countries.map((c) => <option key={c.slug} value={c.slug}>{c.short}</option>)}
+            </select>
           </div>
         </div>
       </section>
-      
-      {/* Blog Posts */}
-      <section className="py-16 px-6 md:px-12">
-        <div className="max-w-7xl mx-auto">
-          {filteredPosts.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {filteredPosts.map((post, index) => (
-                <BlogPost
-                  key={post.id}
-                  {...post}
-                  className={`animate-fade-in ${post.featured ? "md:col-span-2" : ""}`}
-                  style={{ animationDelay: `${index * 100}ms` }}
-                />
-              ))}
-            </div>
-          ) : (
-            <div className="text-center py-16">
-              <h3 className="text-xl text-white mb-2">No posts found</h3>
-              <p className="text-gray-400">Try adjusting your search or category filter</p>
-            </div>
-          )}
-        </div>
+
+      <section className="wrap py-12">
+        <p className="mb-6 text-sm text-muted-foreground" aria-live="polite">{list.length} article{list.length === 1 ? '' : 's'}</p>
+        {list.length ? (
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{list.map((p) => <PostCard key={p.slug} p={p} />)}</div>
+        ) : (
+          <p className="panel p-8 text-center text-muted-foreground">No articles match. Try a different filter or search term.</p>
+        )}
       </section>
-      
-      {/* Newsletter Section */}
-      <section className="py-16 px-6 md:px-12 bg-psyco-black-light">
-        <div className="max-w-7xl mx-auto">
-          <div className="glassmorphism p-8 md:p-12 text-center">
-            <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">Stay Updated with Recruitment Insights</h2>
-            <p className="text-gray-300 max-w-2xl mx-auto mb-8">
-              Subscribe to our newsletter to receive the latest recruitment trends, visa updates, and industry news directly in your inbox.
-            </p>
-            
-            <div className="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto">
-              <Input
-                type="email"
-                placeholder="Your email address"
-                className="bg-psyco-black-DEFAULT border-psyco-green-muted/50 flex-grow"
-              />
-              <button className="bg-psyco-green-DEFAULT hover:bg-psyco-green-dark text-white font-medium py-2 px-6 rounded-lg transition-colors">
-                Subscribe
-              </button>
-            </div>
-            
-            <p className="text-gray-400 text-sm mt-4">
-              We respect your privacy. Unsubscribe at any time.
-            </p>
-          </div>
-        </div>
-      </section>
-    </div>
+
+      <section className="wrap pb-14"><div className="mx-auto max-w-4xl"><InquiryForm source="Blog index" title="Hiring from Nepal?" intro="Send your requirement and we will confirm the right corridor." compact /></div></section>
+    </>
   );
 };
 

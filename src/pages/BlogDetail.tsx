@@ -1,187 +1,107 @@
-import React, { useEffect } from "react";
-import { useParams, Link } from "react-router-dom";
-import { ArrowLeft, Calendar, Clock, User, Share2 } from "lucide-react";
-import { getBlogPostById, blogPosts } from "@/data/blogPosts";
+import { Link, useParams } from 'react-router-dom';
+import { useSeo } from '@/hooks/useSeo';
+import { blogPosts, findPost, readingMinutes } from '@/data/blogPosts';
+import { findCountry } from '@/data/countries';
+import { formatDate, PostCard, StatusBadge } from '@/components/siteParts';
+import InquiryForm from '@/components/InquiryForm';
+import NotFound from './NotFound';
 
 const BlogDetail = () => {
-  const { id } = useParams<{ id: string }>();
-  const post = id ? getBlogPostById(id) : null;
+  const { slug = '' } = useParams();
+  const post = findPost(slug);
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-    if (!post) return;
+  useSeo({
+    title: post ? post.title : 'Article not found',
+    description: post ? post.excerpt : 'Article not found',
+    path: `/blog/${slug}`,
+    jsonLd: post ? {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: post.title,
+      description: post.excerpt,
+      datePublished: post.date,
+      author: { '@type': 'Organization', name: 'Best HR Solutions Pvt. Ltd.' },
+      publisher: { '@type': 'Organization', name: 'Best HR Solutions Pvt. Ltd.' },
+    } : undefined,
+  });
 
-    const prevTitle = document.title;
-    document.title = `${post.title} | Best HR Solutions Blog`;
-
-    const setMeta = (name: string, content: string, attr: "name" | "property" = "name") => {
-      let el = document.querySelector(`meta[${attr}="${name}"]`) as HTMLMetaElement | null;
-      if (!el) {
-        el = document.createElement("meta");
-        el.setAttribute(attr, name);
-        document.head.appendChild(el);
-      }
-      el.setAttribute("content", content);
-    };
-
-    setMeta("description", post.metaDescription);
-    setMeta("og:title", post.title, "property");
-    setMeta("og:description", post.metaDescription, "property");
-    setMeta("og:image", post.imageSrc, "property");
-    setMeta("og:type", "article", "property");
-
-    let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
-    if (!canonical) {
-      canonical = document.createElement("link");
-      canonical.rel = "canonical";
-      document.head.appendChild(canonical);
-    }
-    canonical.href = window.location.href;
-
-    return () => {
-      document.title = prevTitle;
-    };
-  }, [post]);
-
-  if (!post) {
-    return (
-      <div className="pt-32 pb-16 px-6 md:px-12 text-center">
-        <h1 className="text-2xl font-bold text-white mb-4">Blog post not found</h1>
-        <Link to="/blog" className="text-psyco-green-DEFAULT hover:text-psyco-green-light inline-flex items-center">
-          <ArrowLeft className="mr-2 h-4 w-4" /> Back to Blog
-        </Link>
-      </div>
-    );
-  }
+  if (!post) return <NotFound />;
+  const related = post.countries.map(findCountry).filter((c): c is NonNullable<typeof c> => !!c);
+  const lead = related[0];
+  const more = blogPosts
+    .filter((p) => p.slug !== post.slug && (p.category === post.category || p.countries.some((c) => post.countries.includes(c))))
+    .slice(0, 3);
+  const midpoint = Math.ceil(post.sections.length / 2);
 
   return (
-    <div className="pt-32 pb-16">
-      <div className="max-w-4xl mx-auto px-6 md:px-12 mb-8">
-        <Link
-          to="/blog"
-          className="inline-flex items-center text-psyco-green-DEFAULT hover:text-psyco-green-light transition-colors"
-        >
-          <ArrowLeft className="mr-2 h-4 w-4" />
-          Back to Blog
-        </Link>
-      </div>
-
-      <article className="max-w-4xl mx-auto px-6 md:px-12">
-        <header className="mb-8">
-          <div className="mb-4">
-            <span className="bg-psyco-green-DEFAULT px-3 py-1 text-xs font-medium text-white rounded-full">
-              {post.category}
-            </span>
-          </div>
-          <h1 className="text-3xl md:text-4xl font-bold text-white mb-6">{post.title}</h1>
-          <div className="flex flex-wrap items-center text-sm text-gray-400 gap-4 md:gap-6">
-            <div className="flex items-center"><Calendar className="h-4 w-4 mr-2" /><span>{post.date}</span></div>
-            <div className="flex items-center"><Clock className="h-4 w-4 mr-2" /><span>{post.readTime}</span></div>
-            <div className="flex items-center"><User className="h-4 w-4 mr-2" /><span>{post.author}</span></div>
+    <>
+      <article>
+        <header className="border-b border-border">
+          <div className="wrap max-w-3xl py-12">
+            <Link to="/blog" className="text-sm font-semibold">← All insights</Link>
+            <p className="eyebrow mt-6">{post.category}</p>
+            <h1 className="mt-2 text-4xl font-semibold md:text-5xl">{post.title}</h1>
+            <p className="mt-4 text-lg text-muted-foreground">{post.excerpt}</p>
+            <p className="mt-4 text-sm text-muted-foreground">Best HR Solutions editorial team · {formatDate(post.date)} · {readingMinutes(post)} min read</p>
           </div>
         </header>
 
-        <div className="mb-10 rounded-lg overflow-hidden bg-psyco-black-light">
-          <img
-            src={post.imageSrc}
-            alt={post.title}
-            loading="lazy"
-            className="w-full h-auto"
-            onError={(e) => {
-              (e.currentTarget as HTMLImageElement).src = "/placeholder.svg";
-            }}
+        <div className="wrap max-w-3xl py-10">
+          <div className="prose-article">
+            {post.sections.map((sec, i) => (
+              <section key={sec.h} className="mb-8">
+                <h2 className="mb-3 text-2xl font-semibold">{sec.h}</h2>
+                {sec.p.map((para) => <p key={para}>{para}</p>)}
+                {i === midpoint - 1 && (
+                  <aside className="my-8 rounded-lg border border-border bg-muted/60 p-5">
+                    <p className="font-semibold">Planning to hire{lead ? ` for ${lead.short}` : ' from Nepal'}?</p>
+                    <p className="mt-1 text-sm text-muted-foreground">Send roles, numbers and timeline. We confirm current requirements before you commit.</p>
+                    <a href="#article-request" className="btn-cta mt-3">Request Manpower</a>
+                  </aside>
+                )}
+              </section>
+            ))}
+          </div>
+
+          {related.length > 0 && (
+            <div className="panel my-10 p-5">
+              <h2 className="text-xl font-semibold">Country corridors in this article</h2>
+              <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+                {related.map((c) => (
+                  <li key={c.slug} className="flex items-center justify-between gap-3 rounded-md border border-border p-3">
+                    <Link to={`/countries/${c.slug}`} className="font-semibold hover:underline">Hire for {c.short} →</Link>
+                    <StatusBadge status={c.status} />
+                  </li>
+                ))}
+              </ul>
+              <dl className="mt-4 space-y-1 text-sm text-muted-foreground">
+                {related.slice(0, 2).map((c) => <div key={c.slug}><dt className="inline font-semibold text-foreground">{c.short} quick facts: </dt><dd className="inline">permit step: {c.permitStep}. {c.timeline}</dd></div>)}
+              </dl>
+            </div>
+          )}
+
+          <p className="text-xs text-muted-foreground">This article is general information for employers, not legal advice. Rules and timelines change; confirm current requirements with the Department of Foreign Employment and the destination authority.</p>
+        </div>
+
+        <div id="article-request" className="wrap max-w-3xl scroll-mt-28 pb-14">
+          <InquiryForm
+            defaultCountry={lead?.short}
+            source={`Blog: ${post.slug}`}
+            title={lead ? `Hire Nepali workers for ${lead.short}` : 'Request manpower'}
+            intro="Tell us what you need and we will reply with the realistic path."
+            compact
           />
         </div>
-
-        <div className="prose prose-invert max-w-none">
-          {post.content.map((section, index) => {
-            if (section.type === "paragraph") {
-              return <p key={index} className="text-gray-300 mb-6">{section.text}</p>;
-            }
-            if (section.type === "heading") {
-              return <h2 key={index} className="text-2xl font-bold text-white mt-10 mb-4">{section.text}</h2>;
-            }
-            if (section.type === "list") {
-              return (
-                <ul key={index} className="list-disc pl-6 mb-6 text-gray-300">
-                  {section.items?.map((item, i) => <li key={i} className="mb-2">{item}</li>)}
-                </ul>
-              );
-            }
-            if (section.type === "quote") {
-              return (
-                <blockquote key={index} className="border-l-4 border-psyco-green-DEFAULT pl-4 italic my-6">
-                  <p className="text-gray-300 mb-2">"{section.text}"</p>
-                  {section.author && <footer className="text-sm text-gray-400">— {section.author}</footer>}
-                </blockquote>
-              );
-            }
-            return null;
-          })}
-        </div>
-
-        <div className="mt-12 pt-6 border-t border-gray-800 flex items-center">
-          <span className="text-gray-400 mr-4">Share this article:</span>
-          <button
-            onClick={() => {
-              if (navigator.share) {
-                navigator.share({ title: post.title, url: window.location.href }).catch(() => {});
-              } else {
-                navigator.clipboard.writeText(window.location.href);
-              }
-            }}
-            className="text-gray-400 hover:text-psyco-green-DEFAULT transition-colors"
-            aria-label="Share"
-          >
-            <Share2 size={18} />
-          </button>
-        </div>
-
-        {post.relatedPosts.length > 0 && (
-          <section className="mt-16">
-            <h3 className="text-xl font-bold text-white mb-6">Related Posts</h3>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {post.relatedPosts.map((rid) => {
-                const rp = getBlogPostById(rid);
-                if (!rp) return null;
-                return (
-                  <Link
-                    key={rid}
-                    to={`/blog/${rid}`}
-                    className="glassmorphism overflow-hidden card-hover block"
-                  >
-                    <div className="h-32 overflow-hidden bg-psyco-black-light">
-                      <img
-                        src={rp.imageSrc}
-                        alt={rp.title}
-                        loading="lazy"
-                        className="w-full h-full object-cover"
-                        onError={(e) => {
-                          (e.currentTarget as HTMLImageElement).src = "/placeholder.svg";
-                        }}
-                      />
-                    </div>
-                    <div className="p-4">
-                      <span className="text-xs text-psyco-green-DEFAULT">{rp.category}</span>
-                      <h4 className="text-base font-medium text-white mt-1 hover:text-psyco-green-light transition-colors line-clamp-2">
-                        {rp.title}
-                      </h4>
-                      <div className="flex items-center text-xs text-gray-400 mt-2">
-                        <Clock className="h-3 w-3 mr-1" /> {rp.readTime}
-                      </div>
-                    </div>
-                  </Link>
-                );
-              })}
-            </div>
-          </section>
-        )}
       </article>
-    </div>
+
+      {more.length > 0 && (
+        <section className="wrap pb-6">
+          <h2 className="text-2xl font-semibold">Related articles</h2>
+          <div className="mt-6 grid gap-5 md:grid-cols-3">{more.map((p) => <PostCard key={p.slug} p={p} />)}</div>
+        </section>
+      )}
+    </>
   );
 };
 
 export default BlogDetail;
-
-// keep this so build picks up data dependency even if tree-shaken
-export const __posts = blogPosts;

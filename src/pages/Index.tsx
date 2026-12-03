@@ -1,140 +1,144 @@
-import React, { useEffect } from "react";
-import HeroSection from "@/components/HeroSection";
-import ServiceCard from "@/components/ServiceCard";
-import TrustBar from "@/components/TrustBar";
-import ManpowerInquiryForm from "@/components/ManpowerInquiryForm";
-import { hireCountries } from "@/data/hireCountries";
-import { Link } from "react-router-dom";
-import { Users, Briefcase, HardHat, Building2, MoveRight, Stethoscope, Wrench, Hotel } from "lucide-react";
-const Index = () => {
-  // Scroll to top on page load
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-  const featuredServices = [{
-    title: "Skilled Workers",
-    description: "IT professionals, healthcare staff, technicians, engineers, drivers, hospitality experts, and more for specialized roles.",
-    icon: <Briefcase size={24} />,
-    imageSrc: "/lovable-uploads/healthcare-workers-hero.jpg",
-    link: "/services#skilled"
-  }, {
-    title: "Semi-Skilled Workers",
-    description: "Factory workers, construction helpers, warehouse staff, and other semi-skilled personnel for various industries.",
-    icon: <Wrench size={24} />,
-    imageSrc: "/lovable-uploads/construction-workers-hero.jpg",
-    link: "/services#semi-skilled"
-  }, {
-    title: "Unskilled Workers",
-    description: "General laborers, cleaners, agriculture workers, and other unskilled workforce for diverse operational needs.",
-    icon: <Users size={24} />,
-    imageSrc: "/lovable-uploads/hospitality-workers-hero.jpg",
-    link: "/services#unskilled"
-  }];
-  return <div>
-      <HeroSection />
-      <TrustBar />
+import { Link } from 'react-router-dom';
+import { BadgeCheck, ClipboardCheck, FileText, ShieldCheck, Users } from 'lucide-react';
+import { useSeo, organizationLd } from '@/hooks/useSeo';
+import InquiryForm from '@/components/InquiryForm';
+import { CountryCard, CtaBand, PostCard, SectionHead } from '@/components/siteParts';
+import { gulfCountries, europeCountries, employerFaqs } from '@/data/countries';
+import { sectors, processSteps, valueBlocks } from '@/data/sectors';
+import { blogPosts } from '@/data/blogPosts';
+import { COMPANY } from '@/data/company';
 
-      <section id="request-manpower" className="py-20 px-6 md:px-12 scroll-mt-24">
-        <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-10">
-            <h2 className="text-3xl font-bold text-foreground mb-2">Manpower Requirement Calculator</h2>
-            <p className="text-muted-foreground">Tell us what you need in four quick steps and get a tailored quote.</p>
+const icons = [ShieldCheck, ClipboardCheck, BadgeCheck, FileText, Users];
+
+const Index = () => {
+  useSeo({
+    title: 'Hire Vetted Nepali Workers for the Gulf and Europe',
+    description: 'Licensed Nepali recruitment agency (DoFE Licence No. 1190). Trade-tested, documented and deployed workers for employers in the Gulf, the Middle East and Europe.',
+    path: '/',
+    jsonLd: [
+      organizationLd,
+      { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: employerFaqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+    ],
+  });
+
+  return (
+    <>
+      <section className="border-b border-border">
+        <div className="wrap grid gap-10 py-14 lg:grid-cols-12 lg:py-20">
+          <div className="lg:col-span-6">
+            <p className="eyebrow mb-4">For overseas employers, contractors and staffing agencies</p>
+            <h1 className="text-4xl font-semibold md:text-6xl">Vetted Nepali workforce for the Gulf and Europe.</h1>
+            <p className="mt-5 max-w-xl text-lg text-muted-foreground">
+              {COMPANY.name} is a licensed recruitment company in Nepal. We source, trade-test, document and mobilise workers, and we tell you plainly what each corridor allows before you commit.
+            </p>
+            <ul className="mt-6 grid gap-2 text-sm sm:grid-cols-2">
+              {['Licensed in Nepal (DoFE No. ' + COMPANY.licence + ')', 'Compliance checked per corridor', 'Practical trade testing', 'Written, transparent cost terms'].map((t) => (
+                <li key={t} className="flex gap-2"><BadgeCheck className="mt-0.5 h-4 w-4 shrink-0" style={{ color: 'hsl(var(--ok))' }} aria-hidden />{t}</li>
+              ))}
+            </ul>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href="#request" className="btn-cta">Request Manpower</a>
+              <Link to="/countries" className="btn-line">Explore 20 country corridors</Link>
+            </div>
           </div>
-          <ManpowerInquiryForm />
-          <div className="flex flex-wrap justify-center gap-3 mt-8">
-            {hireCountries.map((c) => (
-              <Link key={c.slug} to={`/hire-for-${c.slug}`} className="text-sm border border-border rounded-full px-4 py-1.5 text-muted-foreground hover:text-foreground hover:border-primary">
-                Hire for {c.name}
-              </Link>
+          <div className="lg:col-span-6" id="request">
+            <InquiryForm source="Homepage hero" compact title="Demand inquiry" intro="Tell us what you need. We confirm the corridor and reply with a plan." />
+          </div>
+        </div>
+      </section>
+
+      <section className="border-b border-border bg-muted/50">
+        <div className="wrap grid gap-6 py-8 text-sm md:grid-cols-4">
+          {[['20', 'country corridors covered'], ['7', 'sector talent pools'], ['6', 'steps from demand to deployment'], ['1', 'point of contact end to end']].map(([n, l]) => (
+            <div key={l}><p className="text-3xl font-semibold" style={{ fontFamily: 'var(--font-display)' }}>{n}</p><p className="text-muted-foreground">{l}</p></div>
+          ))}
+        </div>
+      </section>
+
+      <section className="wrap py-20">
+        <SectionHead eyebrow="Why employers choose us" title="Compliance, verification and clarity in one process." />
+        <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {valueBlocks.map((v, i) => {
+            const Icon = icons[i];
+            return (
+              <div key={v.title} className="panel p-6">
+                <Icon className="h-6 w-6" aria-hidden />
+                <h3 className="mt-4 text-xl font-semibold">{v.title}</h3>
+                <p className="mt-2 text-sm text-muted-foreground">{v.text}</p>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="border-y border-border bg-muted/40 py-20">
+        <div className="wrap">
+          <SectionHead eyebrow="Country corridors" title="Twenty markets, each with its own rules." text="Every country page shows current corridor status, in-demand roles, permit steps and employer FAQs." />
+          <h3 className="mt-10 text-lg font-semibold">Gulf / Middle East</h3>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {gulfCountries.map((c) => <Link key={c.slug} to={`/countries/${c.slug}`} className="panel px-4 py-3 text-sm font-semibold hover:shadow-md">{c.short}</Link>)}
+          </div>
+          <h3 className="mt-8 text-lg font-semibold">Europe</h3>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {europeCountries.map((c) => <Link key={c.slug} to={`/countries/${c.slug}`} className="panel px-4 py-3 text-sm font-semibold hover:shadow-md">{c.short}</Link>)}
+          </div>
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            {[europeCountries[0], gulfCountries[0], europeCountries[9]].map((c) => <CountryCard key={c.slug} c={c} />)}
+          </div>
+        </div>
+      </section>
+
+      <section className="wrap py-20">
+        <SectionHead eyebrow="Sector talent pools" title="Pre-screened by trade." />
+        <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {sectors.map((s) => (
+            <div key={s.id} className="panel p-6">
+              <h3 className="text-xl font-semibold">{s.name}</h3>
+              <p className="mt-2 text-sm text-muted-foreground">{s.summary}</p>
+              <p className="mt-3 text-xs text-muted-foreground">{s.roles.slice(0, 4).join(', ')}…</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="border-y border-border bg-muted/40 py-20">
+        <div className="wrap">
+          <SectionHead eyebrow="How it works" title="From demand letter to arrival." />
+          <ol className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {processSteps.map((p, i) => (
+              <li key={p.title} className="panel p-6">
+                <span className="text-sm font-semibold text-muted-foreground">Step {i + 1}</span>
+                <h3 className="mt-1 text-xl font-semibold">{p.title}</h3>
+                <p className="mt-2 text-sm text-muted-foreground">{p.detail}</p>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
-      
-      {/* Services Section */}
-      <section className="py-20 px-6 md:px-12">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-12">
-            <div>
-              <h2 className="text-3xl font-bold text-white mb-2">Our Services</h2>
-              <p className="text-gray-400 max-w-2xl">Comprehensive manpower recruitment and deployment solutions for global industries</p>
-            </div>
-            <Link to="/services" className="mt-4 sm:mt-0 flex items-center text-psyco-green-DEFAULT hover:text-psyco-green-light transition-colors">
-              View all services
-              <MoveRight className="ml-1 h-4 w-4" />
-            </Link>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {featuredServices.map((service, index) => <ServiceCard key={index} {...service} className="animate-fade-in" style={{
-            animationDelay: `${index * 100}ms`
-          }} />)}
-          </div>
+
+      <section className="wrap py-20">
+        <div className="flex items-end justify-between gap-4">
+          <SectionHead eyebrow="Employer insights" title="Practical guides by country." />
+          <Link to="/blog" className="hidden text-sm font-semibold md:block">All articles →</Link>
+        </div>
+        <div className="mt-10 grid gap-5 md:grid-cols-3">{blogPosts.slice(0, 3).map((p) => <PostCard key={p.slug} p={p} />)}</div>
+      </section>
+
+      <section className="wrap pb-20">
+        <SectionHead eyebrow="Employer FAQs" title="Straight answers." />
+        <div className="mt-8 divide-y divide-border rounded-lg border border-border bg-card">
+          {employerFaqs.map((f) => (
+            <details key={f.q} className="group p-5">
+              <summary className="cursor-pointer list-none font-semibold marker:content-none">{f.q}</summary>
+              <p className="mt-2 text-muted-foreground">{f.a}</p>
+            </details>
+          ))}
         </div>
       </section>
-      
-      {/* Event Types Section */}
-      <section className="py-20 px-6 md:px-12 bg-psyco-black-light">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-white mb-2">Perfect for Every Industry</h2>
-            <p className="text-gray-400 max-w-2xl mx-auto">We provide customized manpower recruitment solutions for a wide range of global sectors.</p>
-          </div>
-          
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
-            {[{
-            name: "Construction",
-            icon: <HardHat size={32} />
-          }, {
-            name: "Healthcare",
-            icon: <Stethoscope size={32} />
-          }, {
-            name: "Hospitality",
-            icon: <Hotel size={32} />
-          }, {
-            name: "Manufacturing",
-            icon: <Building2 size={32} />
-          }].map((event, index) => <div key={index} className="glassmorphism flex flex-col items-center justify-center py-8 px-4 text-center card-hover animate-fade-in" style={{
-            animationDelay: `${index * 100}ms`
-          }}>
-                <div className="text-psyco-green-DEFAULT mb-4">
-                  {event.icon}
-                </div>
-                <h3 className="text-lg font-medium text-white">{event.name}</h3>
-              </div>)}
-          </div>
-          
-          <div className="mt-12 text-center">
-            <Link to="/booking" className="inline-flex items-center bg-psyco-green-DEFAULT hover:bg-psyco-green-dark text-white font-medium py-3 px-8 rounded-lg transition-all duration-300 btn-glow">
-              Start Recruitment
-              <MoveRight className="ml-2 h-5 w-5" />
-            </Link>
-          </div>
-        </div>
-      </section>
-      
-      {/* CTA Section */}
-      <section className="py-20 px-6 md:px-12 bg-psyco-black-light relative overflow-hidden">
-        <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute w-96 h-96 bg-psyco-green-DEFAULT/10 rounded-full blur-3xl top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"></div>
-        </div>
-        
-        <div className="max-w-7xl mx-auto relative z-10">
-          <div className="text-center">
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Ready to Recruit from Nepal?</h2>
-            <p className="text-gray-300 max-w-2xl mx-auto mb-8">Let’s work together to connect your organization with reliable and skilled Nepali workers. Contact us today to begin your recruitment process.</p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link to="/booking" className="bg-psyco-green-DEFAULT hover:bg-psyco-green-dark text-white font-medium py-3 px-8 rounded-lg transition-all duration-300 flex items-center justify-center btn-glow">
-                Contact Us
-                <MoveRight className="ml-2 h-5 w-5" />
-              </Link>
-              <Link to="/services" className="bg-transparent border border-psyco-green-DEFAULT text-psyco-green-DEFAULT hover:bg-psyco-green-DEFAULT/10 font-medium py-3 px-8 rounded-lg transition-all duration-300 flex items-center justify-center">
-                View All Services
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>;
+
+      <CtaBand title="Ready to discuss your manpower requirement?" text="Share roles, numbers and timeline. We will confirm which corridor fits and what it takes." />
+    </>
+  );
 };
+
 export default Index;

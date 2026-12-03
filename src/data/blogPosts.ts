@@ -1,158 +1,128 @@
-export interface BlogSection {
-  type: "paragraph" | "heading" | "list" | "quote";
-  text?: string;
-  items?: string[];
-  author?: string;
-}
+import type { Post } from './blogTypes';
+import { s } from './blogTypes';
+import { gulfPosts } from './blogGulf';
+import { europePosts } from './blogEurope';
 
-export interface BlogPost {
-  id: string;
-  title: string;
-  excerpt: string;
-  date: string;
-  readTime: string;
-  author: string;
-  category: string;
-  imageSrc: string;
-  featured?: boolean;
-  metaDescription: string;
-  content: BlogSection[];
-  relatedPosts: string[];
-}
+export type { Post, PostCategory } from './blogTypes';
+export { readingMinutes } from './blogTypes';
 
-export const blogPosts: BlogPost[] = [
+const guidePosts: Post[] = [
   {
-    id: "nepal-workforce-advantage",
-    title: "Why Nepali Workers Excel in Global Markets",
-    excerpt:
-      "Discover the unique qualities that make Nepali workers highly sought after worldwide - from their renowned discipline and loyalty to their exceptional work ethic and adaptability.",
-    metaDescription:
-      "Learn why Nepali workers are in high demand globally: discipline, loyalty, adaptability, and a proven track record across construction, hospitality, and healthcare.",
-    date: "March 15, 2024",
-    readTime: "6 min read",
-    author: "HR Team",
-    category: "Recruitment",
-    imageSrc: "/lovable-uploads/8dced82a-6a2c-48ee-a060-463c28764183.png",
-    featured: true,
-    content: [
-      { type: "paragraph", text: "For decades, Nepali workers have built a global reputation as reliable, hardworking, and adaptable professionals. From the Gulf to Europe, from construction sites to luxury hotels, they have become a workforce of choice for employers who value consistency and integrity." },
-      { type: "heading", text: "A Culture of Discipline and Loyalty" },
-      { type: "paragraph", text: "Discipline is woven into Nepali culture. Workers arrive on time, follow instructions carefully, and demonstrate long-term loyalty to their employers — qualities that significantly reduce turnover costs." },
-      { type: "heading", text: "Adaptability Across Sectors" },
-      { type: "list", items: ["Construction and infrastructure", "Hospitality and tourism", "Healthcare and elder care", "Manufacturing and logistics", "Agriculture and seasonal work"] },
-      { type: "heading", text: "Pre-Deployment Training" },
-      { type: "paragraph", text: "Before deployment, candidates complete language, cultural, and skills training so they can contribute productively from day one." },
-      { type: "quote", text: "Our Nepali staff are the backbone of our operations — punctual, professional, and a pleasure to work with.", author: "Hospitality Group, Cyprus" },
+    slug: 'how-to-prepare-a-demand-letter-nepal-recruitment',
+    title: 'How to Prepare a Demand Letter for Nepali Recruitment',
+    excerpt: 'The demand letter and power of attorney are the foundation of any Nepal-side approval. What to include and what to avoid.',
+    date: '2026-12-02',
+    category: 'Employer Guides',
+    countries: [],
+    sections: [
+      s('What the demand letter does',
+        'The demand letter is the employer’s formal request for workers. It tells Nepal’s authorities the roles, number of workers, wages, benefits and employer details, and it is checked against your registration and, for many destinations, verified through the Nepali mission in the destination country.',
+        'A weak or inconsistent letter is the most common reason a Nepal-side approval stalls.'),
+      s('What to include',
+        'State the company’s legal name, registration number, address and authorised signatory; the job titles and number of workers for each; the wage, working hours, overtime rules, accommodation, food, transport, medical cover, leave and contract length; and who bears which costs. Attach the registration documents your recruiter requests.',
+        'A power of attorney authorises your recruiter to act for you in Nepal. Ask for the precise format before you sign.'),
+      s('Common mistakes',
+        'Job titles that differ between letter, contract and permit; wages given as ranges where the authority expects a fixed figure; and missing attestation. Each triggers questions that cost weeks.',
+        'Have your recruiter review the draft before you have it signed and attested.'),
     ],
-    relatedPosts: ["3", "4", "5"],
   },
   {
-    id: "2",
-    title: "Navigating EU Work Visa Requirements",
-    excerpt:
-      "A comprehensive guide to understanding European Union work visa requirements and how our in-house legal team ensures smooth processing for your workforce.",
-    metaDescription:
-      "Complete guide to EU work visas: documentation, timelines, and how Best HR Solutions' in-house legal team streamlines processing.",
-    date: "February 22, 2024",
-    readTime: "7 min read",
-    author: "Legal Department",
-    category: "Legal",
-    imageSrc: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&q=80",
-    content: [
-      { type: "paragraph", text: "Securing EU work visas requires careful preparation and a deep understanding of each member state's regulations. Our in-house legal team handles the entire process end-to-end." },
-      { type: "heading", text: "Common Documentation" },
-      { type: "list", items: ["Valid passport (minimum 18 months validity)", "Signed employment contract", "Proof of qualifications and experience", "Medical clearance and police certificate", "Health insurance coverage"] },
-      { type: "heading", text: "Typical Timeline" },
-      { type: "paragraph", text: "Most EU work visa applications take 6–12 weeks. We track every milestone and keep both candidate and employer informed." },
-      { type: "heading", text: "How We Help" },
-      { type: "paragraph", text: "From document attestation to embassy appointments, our legal team removes the uncertainty so employers receive ready-to-deploy workers." },
+    slug: 'trade-testing-and-skill-verification-explained',
+    title: 'Trade Testing and Skill Verification: What Employers Should Expect',
+    excerpt: 'A CV is a claim; a trade test is evidence. How practical testing protects your project.',
+    date: '2026-11-27',
+    category: 'Employer Guides',
+    countries: [],
+    sections: [
+      s('Why test at all',
+        'Many CVs in overseas recruitment overstate experience, and a worker who cannot do the job costs you wages, training time and project delay. Practical testing before selection closes that gap.',
+        'It also protects honest candidates, because proven skill earns the placement.'),
+      s('How a good test works',
+        'A test should replicate the real task: laying blocks to a line, wiring a circuit board, running a specific machine, cooking from a station list, or reversing a truck through a course. Observers score against criteria you agree in advance.',
+        'For hospitality and care roles add a scenario interview and a spoken-language screen.'),
+      s('Using the results',
+        'Share scores, notes and, where possible, video with your hiring team. You should see who passed, who narrowly missed and why. If you want a stricter threshold than usual, say so before testing begins.',
+        'Documents still matter: licences, certificates and references are verified alongside the test.'),
     ],
-    relatedPosts: ["nepal-workforce-advantage", "3", "5"],
   },
   {
-    id: "3",
-    title: "Construction Sector Workforce Solutions",
-    excerpt:
-      "How we've successfully deployed over 500 skilled and semi-skilled workers to major construction projects across Europe and the Middle East.",
-    metaDescription:
-      "Case studies and best practices for deploying skilled construction workers internationally — from sourcing to on-site integration.",
-    date: "March 10, 2024",
-    readTime: "6 min read",
-    author: "Recruitment Team",
-    category: "Industry",
-    imageSrc: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&q=80",
-    content: [
-      { type: "paragraph", text: "The global construction industry faces persistent labor shortages. Our targeted sourcing model has placed over 500 skilled and semi-skilled workers across Europe and the Middle East." },
-      { type: "heading", text: "Roles We Fill" },
-      { type: "list", items: ["Masons, carpenters, steel fixers", "Heavy equipment operators", "Site supervisors and foremen", "Electricians and plumbers"] },
-      { type: "heading", text: "Quality Assurance" },
-      { type: "paragraph", text: "Every candidate is trade-tested before deployment. Site safety briefings and compliance training are part of pre-departure preparation." },
+    slug: 'retention-best-practices-for-nepali-workers',
+    title: 'Retention Best Practices for Nepali Workers Overseas',
+    excerpt: 'Most early exits are preventable. Five practical habits that keep overseas teams stable.',
+    date: '2026-11-20',
+    category: 'Employer Guides',
+    countries: [],
+    sections: [
+      s('Start with truthful expectations',
+        'The biggest retention risk is the gap between what a worker expected and what they find. Honest orientation on pay, hours, housing, climate and contract terms removes most of it.',
+        'Never oversell to win a placement; it shows up as a resignation within months.'),
+      s('Pay and housing',
+        'Pay on the agreed date, every month, exactly as contracted. Provide housing that is clean, safe and not overcrowded, or give honest cost estimates where workers rent privately. These two items outweigh almost everything else.',
+        'Where overtime applies, document how it is calculated and paid.'),
+      s('Supervision and follow-up',
+        'A respectful, communicative supervisor matters enormously; consider a bilingual team lead. Check in after the first week, the first month and the third month, and act on what you hear.',
+        'Recognise good work, offer a path to a better role, and treat complaints as information rather than disloyalty.'),
     ],
-    relatedPosts: ["nepal-workforce-advantage", "2", "5"],
   },
   {
-    id: "4",
-    title: "Healthcare Staffing: Meeting International Standards",
-    excerpt:
-      "Our approach to recruiting qualified healthcare professionals who meet stringent international certification and competency requirements.",
-    metaDescription:
-      "How we recruit nurses, healthcare assistants, and dental staff who meet international licensing and competency standards.",
-    date: "April 5, 2024",
-    readTime: "8 min read",
-    author: "Healthcare Division",
-    category: "Healthcare",
-    imageSrc: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80",
-    content: [
-      { type: "paragraph", text: "Healthcare placements demand the highest standards of credentialing, language fluency, and patient-care competence." },
-      { type: "heading", text: "Verification Process" },
-      { type: "list", items: ["License verification with issuing authority", "Clinical experience review", "English language assessment (OET/IELTS)", "Reference and background checks"] },
-      { type: "heading", text: "Continuing Support" },
-      { type: "paragraph", text: "We support candidates through registration with destination-country boards (e.g. NMBI in Ireland) and provide settling-in assistance after arrival." },
+    slug: 'free-visa-free-ticket-policy-employer-costs',
+    title: 'Free Visa, Free Ticket: Who Pays What When You Hire From Nepal',
+    excerpt: 'Nepal’s policy shifts visa and air-ticket costs to the employer for Gulf destinations. A plain-language explanation.',
+    date: '2026-11-13',
+    category: 'Employer Guides',
+    countries: ['uae', 'saudi-arabia', 'qatar', 'kuwait', 'oman', 'bahrain'],
+    sections: [
+      s('The policy in one paragraph',
+        'Introduced in 2015, Nepal’s free-visa, free-ticket policy places the cost of visas and air tickets on the employer for workers going to the Gulf countries and Malaysia, rather than on the worker. The aim is to stop workers paying large recruitment costs that can lead to debt.',
+        'Employers recruiting for those destinations should budget for these costs as a normal hiring expense.'),
+      s('Other destinations',
+        'For other countries, the allocation of costs and the fees an agency may lawfully charge follow the Foreign Employment Act and the Department of Foreign Employment’s rules. These can differ by corridor and can change.',
+        'Insist that your recruiter states in writing exactly which costs the employer and which the worker bears before you commit.'),
+      s('Why transparency pays',
+        'Hidden or inflated worker-borne costs create debt, resentment and absconding. They also expose you to legal and reputational risk. Ethical recruiters keep costs visible, and employers who ask for that get a more stable workforce.',
+        'If a recruiter will not itemise costs, treat that as a warning sign.'),
     ],
-    relatedPosts: ["nepal-workforce-advantage", "5", "6"],
   },
   {
-    id: "5",
-    title: "The Role of Pre-Deployment Training",
-    excerpt:
-      "How comprehensive training programs ensure your workforce is ready to contribute from day one, reducing onboarding time and costs.",
-    metaDescription:
-      "Pre-deployment training reduces onboarding time and costs. Discover the modules that prepare workers for international assignments.",
-    date: "May 18, 2024",
-    readTime: "4 min read",
-    author: "Training Department",
-    category: "Training",
-    imageSrc: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80",
-    content: [
-      { type: "paragraph", text: "Pre-deployment training transforms a new hire into a productive employee on day one." },
-      { type: "heading", text: "Core Modules" },
-      { type: "list", items: ["Destination-country language basics", "Workplace culture and etiquette", "Health, safety, and compliance", "Financial literacy and remittance planning"] },
-      { type: "paragraph", text: "Workers report higher confidence and lower stress when arriving with this preparation." },
+    slug: 'ten-year-hiring-trends-gulf-and-europe-nepali-workers',
+    title: 'Ten Years of Nepali Hiring: How Gulf and European Demand Have Shifted',
+    excerpt: 'From Gulf dominance to a diversified map: what the last decade tells employers about the next.',
+    date: '2026-11-06',
+    category: 'Employer Guides',
+    countries: ['romania', 'croatia', 'cyprus', 'malta', 'uae', 'saudi-arabia'],
+    sections: [
+      s('The Gulf as the anchor',
+        'For most of the last decade, the large majority of Nepali workers went to the Gulf and Malaysia, and the Gulf remains the biggest market. Its demand is steady, its processing relatively quick, and its employers are accustomed to Nepali labour.',
+        'The March 2026 suspension was a reminder that this concentration carries risk.'),
+      s('The European rise',
+        'Government figures reported by the Nepal Economic Forum show labour approvals for Europe rising from about 4,600 in 2016/17 to over 77,000 in 2024/25, a roughly sixteenfold increase, with Romania, Croatia, Cyprus, Malta and Poland making up about three quarters. Portugal, Serbia, Bulgaria and Greece have since grown as well.',
+        'Nepal has agreements with Romania and Germany and has proposed pacts with 16 other European countries.'),
+      s('What it implies',
+        'Employers should expect continued diversification, more regulation of demand letters, and growing worker interest in long-term residence. Corridors with clear legal frameworks and honest contracts will outcompete informal ones.',
+        'Building a relationship with a licensed recruiter that can serve more than one corridor gives you resilience.'),
     ],
-    relatedPosts: ["nepal-workforce-advantage", "3", "4"],
   },
   {
-    id: "6",
-    title: "Success Story: IT Team Augmentation in Southeast Asia",
-    excerpt:
-      "A case study on how we successfully recruited and deployed 50+ skilled IT professionals for a rapidly growing tech company.",
-    metaDescription:
-      "Case study: how Best HR Solutions augmented a Southeast Asian tech company's IT team with 50+ skilled engineers in under six months.",
-    date: "June 30, 2024",
-    readTime: "9 min read",
-    author: "Case Studies",
-    category: "Success",
-    imageSrc: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&q=80",
-    content: [
-      { type: "paragraph", text: "A fast-growing Southeast Asian tech company needed to scale its engineering team quickly without compromising quality." },
-      { type: "heading", text: "Our Approach" },
-      { type: "list", items: ["Defined role profiles with the client's tech leads", "Sourced from a curated talent pool of pre-vetted engineers", "Conducted technical assessments and culture-fit interviews", "Managed relocation and onboarding logistics"] },
-      { type: "heading", text: "Results" },
-      { type: "paragraph", text: "50+ engineers deployed in under six months. 95% retention after one year." },
-      { type: "quote", text: "Best HR Solutions delivered the talent we needed at the speed our growth required.", author: "CTO, client company" },
+    slug: 'pre-departure-orientation-why-it-matters',
+    title: 'Pre-Departure Orientation: Why It Matters for Employers',
+    excerpt: 'A day of briefing in Kathmandu prevents months of friction overseas.',
+    date: '2026-10-30',
+    category: 'Employer Guides',
+    countries: [],
+    sections: [
+      s('What it covers',
+        'Good orientation explains the contract line by line, the worker’s rights and duties, how pay and overtime work, local laws and customs, workplace safety, how to raise a complaint and who to contact in an emergency.',
+        'It also covers practical matters such as banking, communication and healthcare.'),
+      s('Why employers benefit',
+        'Workers who understand their terms are less likely to dispute them, and workers who know the rules are less likely to break them. Orientation lowers early resignations and conduct issues, and it reduces the chance of disputes escalating.',
+        'It is a small cost against the price of replacing a worker.'),
+      s('How to get the most from it',
+        'Give your recruiter accurate, specific information about the job, the site and the living arrangements, and ask for a summary of what was covered. A short video message from the site manager makes a surprising difference.',
+        'Orientation is only as honest as the information you provide.'),
     ],
-    relatedPosts: ["2", "4", "5"],
   },
 ];
 
-export const getBlogPostById = (id: string) => blogPosts.find((p) => p.id === id);
+export const blogPosts: Post[] = [...gulfPosts, ...europePosts, ...guidePosts].sort((a, b) => b.date.localeCompare(a.date));
+
+export const findPost = (slug: string) => blogPosts.find((p) => p.slug === slug);

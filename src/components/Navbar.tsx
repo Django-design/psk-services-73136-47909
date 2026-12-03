@@ -1,121 +1,89 @@
+import { useEffect, useRef, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { ChevronDown, Menu, X } from 'lucide-react';
+import { gulfCountries, europeCountries } from '@/data/countries';
+import { COMPANY } from '@/data/company';
 
-import React, { useState, useEffect } from 'react';
-import { NavLink, useLocation } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
-import { cn } from '@/lib/utils';
+const linkCls = ({ isActive }: { isActive: boolean }) =>
+  `text-sm font-medium transition-colors hover:text-foreground ${isActive ? 'text-foreground' : 'text-foreground/70'}`;
 
 const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const location = useLocation();
+  const [open, setOpen] = useState(false);
+  const [menu, setMenu] = useState(false);
+  const loc = useLocation();
+  const ref = useRef<HTMLDivElement>(null);
 
+  useEffect(() => { setOpen(false); setMenu(false); }, [loc.pathname]);
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 20) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const close = (e: MouseEvent) => { if (ref.current && !ref.current.contains(e.target as Node)) setMenu(false); };
+    document.addEventListener('mousedown', close);
+    return () => document.removeEventListener('mousedown', close);
   }, []);
 
-  useEffect(() => {
-    setIsOpen(false);
-  }, [location.pathname]);
-
-  const isCandidate = location.pathname.startsWith('/careers');
-  const navLinks = isCandidate
-    ? [
-        { name: 'Vacancies', path: '/careers' },
-        { name: 'Blog', path: '/blog' },
-        { name: 'Contact', path: '/booking' },
-      ]
-    : [
-        { name: 'Home', path: '/' },
-        { name: 'Recruitment Services', path: '/services' },
-        { name: 'Hire for Romania', path: '/hire-for-romania' },
-        { name: 'Clients & Testimonials', path: '/references' },
-        { name: 'Blog', path: '/blog' },
-        { name: 'Contact', path: '/booking' },
-      ];
-
   return (
-    <nav
-      className={cn(
-        'fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4 px-6 md:px-12',
-        scrolled ? 'glassmorphism bg-opacity-80' : 'bg-transparent'
+    <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur">
+      <div className="hidden border-b border-border bg-primary text-primary-foreground md:block">
+        <div className="wrap flex items-center justify-between py-1.5 text-xs">
+          <span>Licensed Nepal foreign-employment recruiter · Licence No. {COMPANY.licence}</span>
+          <span className="flex items-center gap-5">
+            <a href={`mailto:${COMPANY.email}`} className="hover:underline">{COMPANY.email}</a>
+            <Link to="/careers" className="hover:underline">Job seekers</Link>
+          </span>
+        </div>
+      </div>
+
+      <div className="wrap flex h-16 items-center justify-between">
+        <Link to="/" className="flex flex-col leading-none" aria-label={`${COMPANY.short} home`}>
+          <span className="text-xl font-semibold" style={{ fontFamily: 'var(--font-display)' }}>Best HR Solutions</span>
+          <span className="mt-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">Nepal · Gulf · Europe</span>
+        </Link>
+
+        <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
+          <NavLink to="/employers" className={linkCls}>For Employers</NavLink>
+          <div className="relative" ref={ref}>
+            <button type="button" className="flex items-center gap-1 text-sm font-medium text-foreground/70 hover:text-foreground" aria-expanded={menu} aria-haspopup="true" onClick={() => setMenu((m) => !m)}>
+              Countries <ChevronDown className="h-4 w-4" aria-hidden />
+            </button>
+            {menu && (
+              <div className="absolute left-1/2 top-full z-50 mt-3 w-[34rem] -translate-x-1/2 rounded-lg border border-border bg-card p-5 shadow-xl">
+                <div className="grid grid-cols-2 gap-6">
+                  <div>
+                    <p className="eyebrow mb-2">Gulf / Middle East</p>
+                    <ul className="space-y-1">{gulfCountries.map((c) => <li key={c.slug}><Link className="block py-0.5 text-sm hover:underline" to={`/countries/${c.slug}`}>{c.short}</Link></li>)}</ul>
+                  </div>
+                  <div>
+                    <p className="eyebrow mb-2">Europe</p>
+                    <ul className="space-y-1">{europeCountries.map((c) => <li key={c.slug}><Link className="block py-0.5 text-sm hover:underline" to={`/countries/${c.slug}`}>{c.short}</Link></li>)}</ul>
+                  </div>
+                </div>
+                <Link to="/countries" className="mt-4 block border-t border-border pt-3 text-sm font-semibold">View all 20 corridors →</Link>
+              </div>
+            )}
+          </div>
+          <NavLink to="/blog" className={linkCls}>Insights</NavLink>
+          <NavLink to="/about" className={linkCls}>About</NavLink>
+          <NavLink to="/contact" className={linkCls}>Contact</NavLink>
+        </nav>
+
+        <div className="flex items-center gap-3">
+          <Link to="/contact#request" className="btn-cta hidden px-4 py-2.5 sm:inline-flex">Request Manpower / Demand Inquiry</Link>
+          <Link to="/contact#request" className="btn-cta px-3 py-2 text-xs sm:hidden">Request Manpower</Link>
+          <button type="button" className="rounded-md border border-border p-2 lg:hidden" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
+      </div>
+
+      {open && (
+        <nav className="border-t border-border bg-background lg:hidden" aria-label="Mobile">
+          <div className="wrap space-y-1 py-4">
+            {[['/employers', 'For Employers'], ['/countries', 'Countries'], ['/blog', 'Insights'], ['/about', 'About'], ['/contact', 'Contact'], ['/careers', 'Job seekers']].map(([to, label]) => (
+              <Link key={to} to={to} className="block rounded-md px-2 py-2.5 text-base font-medium hover:bg-muted">{label}</Link>
+            ))}
+          </div>
+        </nav>
       )}
-    >
-      <div className="max-w-7xl mx-auto flex justify-end gap-1 mb-2 text-xs">
-        <NavLink to="/" end className={({ isActive }) => cn('px-3 py-1 rounded-full transition-colors', isActive || location.pathname.startsWith('/hire-for') || location.pathname === '/services' ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground')}>
-          For International Employers
-        </NavLink>
-        <NavLink to="/careers" className={({ isActive }) => cn('px-3 py-1 rounded-full transition-colors', isActive ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground')}>
-          For Job Seekers
-        </NavLink>
-      </div>
-      <div className="max-w-7xl mx-auto flex items-center justify-between">
-        <NavLink to="/" className="flex items-center">
-          <h1 className="text-white text-xl md:text-2xl font-bold tracking-wide hover:text-green-400 transition-colors">
-            Best HR Solutions Pvt. Ltd.
-          </h1>
-        </NavLink>
-
-        {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center space-x-8">
-          {navLinks.map((link) => (
-            <NavLink
-              key={link.path}
-              to={link.path}
-              className={({ isActive }) =>
-                cn(
-                  'text-white hover:text-green-400 transition-colors duration-300 link-hover text-sm font-medium tracking-wide',
-                  isActive && 'text-green-500 after:w-full'
-                )
-              }
-            >
-              {link.name}
-            </NavLink>
-          ))}
-        </div>
-
-        {/* Mobile Navigation Toggle */}
-        <button
-          className="md:hidden text-white hover:text-green-400 transition-colors"
-          onClick={() => setIsOpen(!isOpen)}
-        >
-          {isOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
-      </div>
-
-      {/* Mobile Navigation Menu */}
-      <div
-        className={cn(
-          'fixed inset-0 z-40 glassmorphism pt-24 px-8 transition-all duration-300 ease-in-out transform md:hidden',
-          isOpen ? 'translate-x-0' : 'translate-x-full'
-        )}
-      >
-        <div className="flex flex-col space-y-4">
-          {navLinks.map((link) => (
-            <NavLink
-              key={link.path}
-              to={link.path}
-              className={({ isActive }) =>
-                cn(
-                  'text-white hover:text-green-400 py-2 text-xl transition-colors duration-300',
-                  isActive && 'text-green-500'
-                )
-              }
-            >
-              {link.name}
-            </NavLink>
-          ))}
-        </div>
-      </div>
-    </nav>
+    </header>
   );
 };
 
