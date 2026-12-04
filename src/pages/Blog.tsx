@@ -1,23 +1,20 @@
 import { useMemo, useState } from 'react';
 import { Search } from 'lucide-react';
 import { useSeo } from '@/hooks/useSeo';
+import { staticSeo } from '@/data/seoRoutes';
 import { blogPosts } from '@/data/blogPosts';
 import { countries, findCountry } from '@/data/countries';
 import { PostCard } from '@/components/siteParts';
 import InquiryForm from '@/components/InquiryForm';
 
-type Filter = 'All' | 'Gulf / Middle East' | 'Europe' | 'Employer Guides';
-const filters: Filter[] = ['All', 'Gulf / Middle East', 'Europe', 'Employer Guides'];
+type Filter = 'All' | 'Gulf / Middle East' | 'Europe' | 'Employer Guides' | 'Accounting & Payroll';
+const filters: Filter[] = ['All', 'Gulf / Middle East', 'Europe', 'Employer Guides', 'Accounting & Payroll'];
 
 const Blog = () => {
   const [filter, setFilter] = useState<Filter>('All');
   const [country, setCountry] = useState('');
   const [q, setQ] = useState('');
-  useSeo({
-    title: 'Employer Insights: Hiring Nepali Workers in the Gulf and Europe',
-    description: 'Practical, country-specific guides for employers hiring Nepali workers: compliance, timelines, retention and regional hiring trends across the Gulf, Middle East and Europe.',
-    path: '/blog',
-  });
+  useSeo(staticSeo['/blog']);
 
   const list = useMemo(() => {
     const term = q.trim().toLowerCase();

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { BadgeCheck, ClipboardCheck, FileText, ShieldCheck, Users } from 'lucide-react';
-import { useSeo, organizationLd } from '@/hooks/useSeo';
+import { useSeo } from '@/hooks/useSeo';
+import { staticSeo } from '@/data/seoRoutes';
 import InquiryForm from '@/components/InquiryForm';
 import { CountryCard, CtaBand, PostCard, SectionHead } from '@/components/siteParts';
 import { gulfCountries, europeCountries, employerFaqs } from '@/data/countries';
@@ -11,15 +12,7 @@ import { COMPANY } from '@/data/company';
 const icons = [ShieldCheck, ClipboardCheck, BadgeCheck, FileText, Users];
 
 const Index = () => {
-  useSeo({
-    title: 'Hire Vetted Nepali Workers for the Gulf and Europe',
-    description: 'Licensed Nepali recruitment agency (DoFE Licence No. 1190). Trade-tested, documented and deployed workers for employers in the Gulf, the Middle East and Europe.',
-    path: '/',
-    jsonLd: [
-      organizationLd,
-      { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: employerFaqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
-    ],
-  });
+  useSeo(staticSeo['/']);
 
   return (
     <>
@@ -113,6 +106,20 @@ const Index = () => {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      <section className="border-y border-border bg-primary text-primary-foreground">
+        <div className="wrap grid gap-8 py-16 md:grid-cols-12 md:items-center">
+          <div className="md:col-span-8">
+            <p className="eyebrow mb-3 text-primary-foreground/60">Beyond recruitment</p>
+            <h2 className="text-3xl font-semibold md:text-4xl">Need accountants, not relocation? Hire a remote accounting team in Nepal.</h2>
+            <p className="mt-3 max-w-2xl text-primary-foreground/80">Bookkeeping, payables, payroll preparation and reporting for firms, colleges and businesses in Australia, New Zealand, the UK and Europe, plus payroll for companies operating in Nepal.</p>
+          </div>
+          <div className="flex flex-wrap gap-3 md:col-span-4 md:justify-end">
+            <Link to="/accounting-outsourcing" className="btn-cta">Accounting outsourcing</Link>
+            <Link to="/payroll-nepal" className="btn border border-primary-foreground/40 text-primary-foreground hover:bg-primary-foreground/10">Payroll in Nepal</Link>
+          </div>
         </div>
       </section>
 

@@ -2,16 +2,13 @@ import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Mail, MapPin, MessageCircle } from 'lucide-react';
 import { useSeo } from '@/hooks/useSeo';
+import { staticSeo } from '@/data/seoRoutes';
 import InquiryForm from '@/components/InquiryForm';
 import { COMPANY, whatsappLink } from '@/data/company';
 
 const Contact = () => {
   const { hash } = useLocation();
-  useSeo({
-    title: 'Contact: Request Manpower or Book a Consultation',
-    description: 'Send a manpower or demand inquiry to Best HR Solutions, a licensed Nepali recruitment company, or book a consultation call with our employer team.',
-    path: '/contact',
-  });
+  useSeo(staticSeo['/contact']);
   useEffect(() => {
     if (hash) document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'smooth' });
   }, [hash]);

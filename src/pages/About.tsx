@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { useSeo, organizationLd } from '@/hooks/useSeo';
+import { useSeo } from '@/hooks/useSeo';
+import { staticSeo } from '@/data/seoRoutes';
 import { COMPANY } from '@/data/company';
 import { CtaBand } from '@/components/siteParts';
 
@@ -11,12 +12,7 @@ const principles = [
 ];
 
 const About = () => {
-  useSeo({
-    title: 'About Best HR Solutions Pvt. Ltd.',
-    description: 'Best HR Solutions is a Kathmandu-based, government-licensed overseas recruitment company supplying trade-tested Nepali workers to employers in the Gulf, Middle East and Europe.',
-    path: '/about',
-    jsonLd: organizationLd,
-  });
+  useSeo(staticSeo['/about']);
   return (
     <>
       <section className="border-b border-border">

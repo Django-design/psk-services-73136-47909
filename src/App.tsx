@@ -11,6 +11,9 @@ import CountryPage from "./pages/CountryPage";
 import Employers from "./pages/Employers";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
+import AccountingOutsourcing from "./pages/AccountingOutsourcing";
+import OutsourcingMarket from "./pages/OutsourcingMarket";
+import PayrollNepal from "./pages/PayrollNepal";
 import Blog from "./pages/Blog";
 import BlogDetail from "./pages/BlogDetail";
 import Careers from "./pages/Careers";
@@ -56,6 +59,9 @@ const App = () => (
             <Route path="/employers" element={<Employers />} />
             <Route path="/countries" element={<Countries />} />
             <Route path="/countries/:slug" element={<CountryPage />} />
+            <Route path="/accounting-outsourcing" element={<AccountingOutsourcing />} />
+            <Route path="/accounting-outsourcing/:market" element={<OutsourcingMarket />} />
+            <Route path="/payroll-nepal" element={<PayrollNepal />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/:slug" element={<BlogDetail />} />
             <Route path="/about" element={<About />} />

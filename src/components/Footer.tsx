@@ -34,7 +34,7 @@ const Footer = () => (
       <div className="md:col-span-2">
         <p className="eyebrow mb-3 text-primary-foreground/60">Company</p>
         <ul className="space-y-1.5 text-sm">
-          {[['/employers', 'For Employers'], ['/countries', 'All countries'], ['/blog', 'Insights'], ['/about', 'About'], ['/contact', 'Contact'], ['/careers', 'Job seekers']].map(([to, l]) => (
+          {[['/employers', 'For Employers'], ['/countries', 'All countries'], ['/accounting-outsourcing', 'Accounting outsourcing'], ['/payroll-nepal', 'Payroll in Nepal'], ['/blog', 'Insights'], ['/about', 'About'], ['/contact', 'Contact'], ['/careers', 'Job seekers']].map(([to, l]) => (
             <li key={to}><Link className="text-primary-foreground/85 hover:underline" to={to}>{l}</Link></li>
           ))}
         </ul>

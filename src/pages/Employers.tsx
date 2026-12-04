@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
 import { useSeo } from '@/hooks/useSeo';
+import { staticSeo } from '@/data/seoRoutes';
 import InquiryForm from '@/components/InquiryForm';
 import { SectionHead } from '@/components/siteParts';
 import { sectors, processSteps, valueBlocks } from '@/data/sectors';
-import { employerFaqs } from '@/data/countries';
 
 const needs = [
   'Company registration and authorised-signatory details',
@@ -14,12 +14,7 @@ const needs = [
 ];
 
 const Employers = () => {
-  useSeo({
-    title: 'For Employers: Hire Nepali Workers Through a Licensed Recruiter',
-    description: 'How overseas employers, contractors and staffing agencies hire trade-tested Nepali workers: compliance, verification, documentation, sectors and process.',
-    path: '/employers',
-    jsonLd: { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: employerFaqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
-  });
+  useSeo(staticSeo['/employers']);
 
   return (
     <>

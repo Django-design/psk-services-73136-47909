@@ -38,7 +38,7 @@ const Navbar = () => {
           <span className="mt-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">Nepal · Gulf · Europe</span>
         </Link>
 
-        <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-6 lg:flex" aria-label="Primary">
           <NavLink to="/employers" className={linkCls}>For Employers</NavLink>
           <div className="relative" ref={ref}>
             <button type="button" className="flex items-center gap-1 text-sm font-medium text-foreground/70 hover:text-foreground" aria-expanded={menu} aria-haspopup="true" onClick={() => setMenu((m) => !m)}>
@@ -60,14 +60,15 @@ const Navbar = () => {
               </div>
             )}
           </div>
+          <NavLink to="/accounting-outsourcing" className={linkCls}>Accounting &amp; Payroll</NavLink>
           <NavLink to="/blog" className={linkCls}>Insights</NavLink>
           <NavLink to="/about" className={linkCls}>About</NavLink>
           <NavLink to="/contact" className={linkCls}>Contact</NavLink>
         </nav>
 
         <div className="flex items-center gap-3">
-          <Link to="/contact#request" className="btn-cta hidden px-4 py-2.5 sm:inline-flex">Request Manpower / Demand Inquiry</Link>
-          <Link to="/contact#request" className="btn-cta px-3 py-2 text-xs sm:hidden">Request Manpower</Link>
+          <Link to="/contact#request" className="btn-cta hidden px-4 py-2.5 xl:inline-flex">Request Manpower / Demand Inquiry</Link>
+          <Link to="/contact#request" className="btn-cta px-3 py-2 text-xs sm:px-4 sm:text-sm xl:hidden">Request Manpower</Link>
           <button type="button" className="rounded-md border border-border p-2 lg:hidden" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen((o) => !o)}>
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -77,7 +78,7 @@ const Navbar = () => {
       {open && (
         <nav className="border-t border-border bg-background lg:hidden" aria-label="Mobile">
           <div className="wrap space-y-1 py-4">
-            {[['/employers', 'For Employers'], ['/countries', 'Countries'], ['/blog', 'Insights'], ['/about', 'About'], ['/contact', 'Contact'], ['/careers', 'Job seekers']].map(([to, label]) => (
+            {[['/employers', 'For Employers'], ['/countries', 'Countries'], ['/accounting-outsourcing', 'Accounting & Payroll'], ['/blog', 'Insights'], ['/about', 'About'], ['/contact', 'Contact'], ['/careers', 'Job seekers']].map(([to, label]) => (
               <Link key={to} to={to} className="block rounded-md px-2 py-2.5 text-base font-medium hover:bg-muted">{label}</Link>
             ))}
           </div>

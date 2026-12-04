@@ -6,8 +6,8 @@ export const COMPANY = {
   licence: '1190',
   registrationNo: '',
   email: 'admin@hrsolutions.com.np',
-  whatsapp: '+9779743208282',
-  phoneDisplay: '+977 974-3208282',
+  whatsapp: '+9779829997364',
+  phoneDisplay: '+977 982-9997364',
   city: 'Kathmandu, Nepal',
   address: '',
   site: 'https://hrsolutions.com.np',
@@ -15,3 +15,6 @@ export const COMPANY = {
 
 export const whatsappLink = (text = 'Hello Best HR Solutions, I would like to discuss a manpower requirement.') =>
   `https://wa.me/${COMPANY.whatsapp.replace('+', '')}?text=${encodeURIComponent(text)}`;
+
+export const withBrand = (title: string) =>
+  title.includes(COMPANY.short) ? title : `${title} | ${COMPANY.short}`;

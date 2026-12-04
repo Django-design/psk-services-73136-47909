@@ -2,28 +2,17 @@ import { Link, useParams } from 'react-router-dom';
 import { useSeo } from '@/hooks/useSeo';
 import { blogPosts, findPost, readingMinutes } from '@/data/blogPosts';
 import { findCountry } from '@/data/countries';
+import { postSeo } from '@/data/seoRoutes';
 import { formatDate, PostCard, StatusBadge } from '@/components/siteParts';
 import InquiryForm from '@/components/InquiryForm';
+import OutsourcingForm from '@/components/OutsourcingForm';
 import NotFound from './NotFound';
 
 const BlogDetail = () => {
   const { slug = '' } = useParams();
   const post = findPost(slug);
 
-  useSeo({
-    title: post ? post.title : 'Article not found',
-    description: post ? post.excerpt : 'Article not found',
-    path: `/blog/${slug}`,
-    jsonLd: post ? {
-      '@context': 'https://schema.org',
-      '@type': 'Article',
-      headline: post.title,
-      description: post.excerpt,
-      datePublished: post.date,
-      author: { '@type': 'Organization', name: 'Best HR Solutions Pvt. Ltd.' },
-      publisher: { '@type': 'Organization', name: 'Best HR Solutions Pvt. Ltd.' },
-    } : undefined,
-  });
+  useSeo(post ? postSeo(post) : { title: 'Article not found', description: 'Article not found' });
 
   if (!post) return <NotFound />;
   const related = post.countries.map(findCountry).filter((c): c is NonNullable<typeof c> => !!c);
@@ -32,6 +21,7 @@ const BlogDetail = () => {
     .filter((p) => p.slug !== post.slug && (p.category === post.category || p.countries.some((c) => post.countries.includes(c))))
     .slice(0, 3);
   const midpoint = Math.ceil(post.sections.length / 2);
+  const isAccounting = post.category === 'Accounting & Payroll';
 
   return (
     <>
@@ -47,6 +37,14 @@ const BlogDetail = () => {
         </header>
 
         <div className="wrap max-w-3xl py-10">
+          {post.takeaways && (
+            <div className="mb-8 rounded-lg border border-border bg-muted/60 p-5">
+              <h2 className="text-lg font-semibold">Key takeaways</h2>
+              <ul className="mt-3 space-y-2 text-sm">
+                {post.takeaways.map((k) => <li key={k} className="flex gap-2"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-foreground" aria-hidden />{k}</li>)}
+              </ul>
+            </div>
+          )}
           <div className="prose-article">
             {post.sections.map((sec, i) => (
               <section key={sec.h} className="mb-8">
@@ -54,9 +52,9 @@ const BlogDetail = () => {
                 {sec.p.map((para) => <p key={para}>{para}</p>)}
                 {i === midpoint - 1 && (
                   <aside className="my-8 rounded-lg border border-border bg-muted/60 p-5">
-                    <p className="font-semibold">Planning to hire{lead ? ` for ${lead.short}` : ' from Nepal'}?</p>
-                    <p className="mt-1 text-sm text-muted-foreground">Send roles, numbers and timeline. We confirm current requirements before you commit.</p>
-                    <a href="#article-request" className="btn-cta mt-3">Request Manpower</a>
+                    <p className="font-semibold">{isAccounting ? 'Need an accounting or payroll team in Nepal?' : `Planning to hire${lead ? ` for ${lead.short}` : ' from Nepal'}?`}</p>
+                    <p className="mt-1 text-sm text-muted-foreground">{isAccounting ? 'Tell us your systems, volumes and market. We will scope a pilot.' : 'Send roles, numbers and timeline. We confirm current requirements before you commit.'}</p>
+                    <a href="#article-request" className="btn-cta mt-3">{isAccounting ? 'Request an accounting team' : 'Request Manpower'}</a>
                   </aside>
                 )}
               </section>
@@ -84,13 +82,17 @@ const BlogDetail = () => {
         </div>
 
         <div id="article-request" className="wrap max-w-3xl scroll-mt-28 pb-14">
-          <InquiryForm
-            defaultCountry={lead?.short}
-            source={`Blog: ${post.slug}`}
-            title={lead ? `Hire Nepali workers for ${lead.short}` : 'Request manpower'}
-            intro="Tell us what you need and we will reply with the realistic path."
-            compact
-          />
+          {isAccounting ? (
+            <OutsourcingForm source={`Blog: ${post.slug}`} compact />
+          ) : (
+            <InquiryForm
+              defaultCountry={lead?.short}
+              source={`Blog: ${post.slug}`}
+              title={lead ? `Hire Nepali workers for ${lead.short}` : 'Request manpower'}
+              intro="Tell us what you need and we will reply with the realistic path."
+              compact
+            />
+          )}
         </div>
       </article>
 

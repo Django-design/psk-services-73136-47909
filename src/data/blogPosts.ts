@@ -2,6 +2,9 @@ import type { Post } from './blogTypes';
 import { s } from './blogTypes';
 import { gulfPosts } from './blogGulf';
 import { europePosts } from './blogEurope';
+import { accountingPosts } from './blogAccounting';
+import { hiringPosts } from './blogHiring';
+import { takeawaysBySlug } from './blogTakeaways';
 
 export type { Post, PostCategory } from './blogTypes';
 export { readingMinutes } from './blogTypes';
@@ -123,6 +126,8 @@ const guidePosts: Post[] = [
   },
 ];
 
-export const blogPosts: Post[] = [...gulfPosts, ...europePosts, ...guidePosts].sort((a, b) => b.date.localeCompare(a.date));
+export const blogPosts: Post[] = [...gulfPosts, ...europePosts, ...guidePosts, ...hiringPosts, ...accountingPosts]
+  .map((p) => ({ ...p, takeaways: p.takeaways ?? takeawaysBySlug[p.slug] }))
+  .sort((a, b) => b.date.localeCompare(a.date));
 
 export const findPost = (slug: string) => blogPosts.find((p) => p.slug === slug);

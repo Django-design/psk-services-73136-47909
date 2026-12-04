@@ -1,4 +1,4 @@
-export type PostCategory = 'Gulf / Middle East' | 'Europe' | 'Employer Guides';
+export type PostCategory = 'Gulf / Middle East' | 'Europe' | 'Employer Guides' | 'Accounting & Payroll';
 
 export interface PostSection {
   h: string;
@@ -12,6 +12,7 @@ export interface Post {
   date: string; // ISO yyyy-mm-dd
   category: PostCategory;
   countries: string[]; // country slugs; empty for general guides
+  takeaways?: string[];
   sections: PostSection[];
 }
 

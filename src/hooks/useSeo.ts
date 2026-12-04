@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { COMPANY } from '@/data/company';
+import { COMPANY, withBrand } from '@/data/company';
 
 interface SeoInput {
   title: string;
@@ -22,7 +22,7 @@ export const useSeo = ({ title, description, path, jsonLd }: SeoInput) => {
   const ld = jsonLd ? JSON.stringify(jsonLd) : '';
 
   useEffect(() => {
-    const fullTitle = title.includes(COMPANY.short) ? title : `${title} | ${COMPANY.short}`;
+    const fullTitle = withBrand(title);
     document.title = fullTitle;
     setMeta('name', 'description', description);
     setMeta('property', 'og:title', fullTitle);
@@ -53,12 +53,4 @@ export const useSeo = ({ title, description, path, jsonLd }: SeoInput) => {
   }, [title, description, path, ld]);
 };
 
-export const organizationLd = {
-  '@context': 'https://schema.org',
-  '@type': 'EmploymentAgency',
-  name: COMPANY.name,
-  url: COMPANY.site,
-  email: COMPANY.email,
-  telephone: COMPANY.whatsapp,
-  address: { '@type': 'PostalAddress', addressLocality: 'Kathmandu', addressCountry: 'NP' },
-};
+export { organizationLd } from '@/data/seoRoutes';

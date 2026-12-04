@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useSeo } from '@/hooks/useSeo';
+import { staticSeo } from '@/data/seoRoutes';
 import { countries, emergingCorridors } from '@/data/countries';
 import { CountryCard, CtaBand } from '@/components/siteParts';
 
@@ -12,11 +13,7 @@ const tabs: { id: Tab; label: string }[] = [
 
 const Countries = () => {
   const [tab, setTab] = useState<Tab>('all');
-  useSeo({
-    title: 'Hire Nepali Workers: 20 Country Corridors in the Gulf and Europe',
-    description: 'Country-by-country guides for employers hiring Nepali workers: current corridor status, in-demand roles, permit steps and timelines for the Gulf, Middle East and Europe.',
-    path: '/countries',
-  });
+  useSeo(staticSeo['/countries']);
   const list = countries.filter((c) => tab === 'all' || c.region === tab);
 
   return (

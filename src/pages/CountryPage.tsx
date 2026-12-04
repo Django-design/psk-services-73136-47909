@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router-dom';
 import { AlertTriangle, CheckCircle2, Scale } from 'lucide-react';
 import { useSeo } from '@/hooks/useSeo';
 import { findCountry } from '@/data/countries';
+import { countrySeo } from '@/data/seoRoutes';
 import { findSector, processSteps } from '@/data/sectors';
 import { blogPosts } from '@/data/blogPosts';
 import InquiryForm from '@/components/InquiryForm';
@@ -12,15 +13,7 @@ const CountryPage = () => {
   const { slug = '' } = useParams();
   const c = findCountry(slug);
 
-  useSeo({
-    title: c ? `Hire Nepali Workers for ${c.short}: Employer Guide` : 'Country not found',
-    description: c ? `${c.overview.slice(0, 140).trim()}… Roles, permit steps, timeline and FAQs for hiring Nepali workers for ${c.short}.` : 'Country not found',
-    path: `/countries/${slug}`,
-    jsonLd: c ? [
-      { '@context': 'https://schema.org', '@type': 'Service', name: `Nepali workforce recruitment for ${c.short}`, provider: { '@type': 'EmploymentAgency', name: 'Best HR Solutions Pvt. Ltd.' }, areaServed: c.short },
-      { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: c.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
-    ] : undefined,
-  });
+  useSeo(c ? countrySeo(c) : { title: 'Country not found', description: 'Country not found' });
 
   if (!c) return <NotFound />;
   const posts = blogPosts.filter((p) => p.countries.includes(c.slug)).slice(0, 3);

@@ -5,3 +5,7 @@ verify_jwt = false
 
 [functions.get-appointments]
 verify_jwt = true
+
+# Called by a Supabase Database Webhook; protected by the x-webhook-secret header.
+[functions.notify-inquiry]
+verify_jwt = false
