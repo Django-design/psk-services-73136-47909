@@ -2,7 +2,7 @@ import { useId, useState } from 'react';
 import { z } from 'zod';
 import { Check } from 'lucide-react';
 import { toast } from 'sonner';
-import { supabase } from '@/integrations/supabase/client';
+import { submitLead } from '@/lib/leads';
 import { COMPANY, whatsappLink } from '@/data/company';
 import { OUTSOURCING_INDUSTRY, outServices } from '@/data/outsourcing';
 
@@ -50,7 +50,7 @@ const OutsourcingForm = ({ source, defaultCountry, title = 'Request an accountin
       `Source: ${source}`,
       parsed.data.notes ? `Notes: ${parsed.data.notes}` : null,
     ].filter(Boolean).join('\n');
-    const { error } = await supabase.from('manpower_inquiries').insert({
+    const ok = await submitLead({
       company_name: parsed.data.company_name,
       contact_name: parsed.data.contact_name,
       email: parsed.data.email,
@@ -61,9 +61,9 @@ const OutsourcingForm = ({ source, defaultCountry, title = 'Request an accountin
       timeline: d.start,
       skill_tier: 'Skilled',
       message,
-    });
+    }, `New accounting outsourcing inquiry: ${d.country} – ${parsed.data.company_name} (${d.team})`);
     setBusy(false);
-    if (error) { toast.error('We could not send your request. Please try again or message us on WhatsApp.'); return; }
+    if (!ok) { toast.error('We could not send your request. Please try again or message us on WhatsApp.'); return; }
     setDone(true);
   };
 
